@@ -1,0 +1,11 @@
+exclude:
+  - jobs
+  - docs
+  - tools
+  - tests
+  - AGENTS.md
+  - CLAUDE.md
+  - STATUS.md
+  - job-env.sh
+  - README.md
+  - proto
