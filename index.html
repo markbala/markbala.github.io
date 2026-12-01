@@ -100,6 +100,7 @@
 </script>
 </head>
 <body>
+<a class="flow-skip" href="#main">Skip to content</a>
 
 <!-- ============ Top bar ============ -->
 <header class="topbar">
@@ -109,54 +110,33 @@
       <b>Mark Balakrishnan</b>
     </a>
     <nav class="nav" aria-label="Primary">
-      <a href="#projects">Projects</a>
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="projects/index.html">Projects</a>
       <a href="#about">About</a>
-      <a href="https://github.com/markbala" rel="me noopener" target="_blank">GitHub</a>
-      <span class="nav loc mono hideable" style="border:0;padding:0">Singapore</span>
     </nav>
   </div>
 </header>
 
-<main id="main">
-<!-- ============ Hero ============ -->
+<main id="main" tabindex="-1">
 <section class="hero">
   <div class="wrap">
-    <span class="kicker eyebrow">Personal log</span>
+    <p class="kicker eyebrow">Personal log</p>
     <h1>Mark<br><span class="light">Balakrishnan</span></h1>
-    <p class="lede">Weekend projects in home automation, <em>AI agents</em>, 3D&nbsp;printing and Python — built and documented from Singapore.</p>
-
-    <a class="status" href="#proj-nanoclaw">
-      <span class="dot" aria-hidden="true"></span>
-      <span>Currently — a Claude agent that runs my house over WhatsApp</span>
-      <span class="arrow" aria-hidden="true">→</span>
-    </a>
-
-    <dl class="hero-meta">
-      <div><dt>Based in</dt><dd>Singapore</dd></div>
-      <div><dt>Projects logged</dt><dd>Seven</dd></div>
-      <div><dt>Building</dt><dd>Home automation &amp; AI</dd></div>
-      <div><dt>Also into</dt><dd>3D printing</dd></div>
-    </dl>
+    <p class="lede">Weekend projects in home automation, AI agents, 3D printing and Python, built and documented from Singapore.</p>
+    <a class="flow-action" href="projects/index.html">Browse all 7 projects</a>
+    <a class="flow-secondary" href="#about">About this site</a>
   </div>
 </section>
-
-<!-- ============ Projects ============ -->
-<section class="section" id="projects">
+<section class="section flow-section" id="projects">
   <div class="wrap">
-    <div class="section-head reveal">
-      <h2>The build log</h2>
-      <span class="count">07 entries · newest first</span>
-    </div>
-
+    <div class="section-head"><h2>Latest project</h2><span class="count">April 2026</span></div>
     <div class="log">
-
-      <!-- 01 NanoClaw -->
-      <a class="entry reveal" id="proj-nanoclaw" href="projects/home-assistant-nanoclaw.html">
+      <a class="entry" data-field="automation" id="proj-nanoclaw" href="projects/home-assistant-nanoclaw.html">
         <span class="idx">01</span>
         <div class="body">
-          <p class="yr">Apr 2026 <span class="badge">Latest</span> · Home automation</p>
+          <p class="yr">Apr 2026 <span class="badge">Latest</span>; Home automation</p>
           <h3>Home Assistant&nbsp;+ NanoClaw</h3>
-          <p class="desc">A self-hosted Claude agent on WhatsApp, wired into Home Assistant through ha-mcp — it writes automations, reads CCTV, debugs itself, and runs the house from anywhere. No VPN, no port forwarding.</p>
+          <p class="desc">A self-hosted Claude agent on WhatsApp, wired into Home Assistant through ha-mcp.</p>
           <div class="tags">
             <span class="tag">Home Assistant</span>
             <span class="tag">NanoClaw</span>
@@ -168,68 +148,18 @@
           <img src="img/thumbs/nanoclaw.png" alt="Home Assistant and NanoClaw logos" loading="lazy">
         </div>
       </a>
-
-      <!-- 02 Pico Gate Controller -->
-      <a class="entry reveal" href="projects/pico-gate-controller.html">
-        <span class="idx">02</span>
-        <div class="body">
-          <p class="yr">Aug 2025 · Home automation</p>
-          <h3>Pico Gate Controller</h3>
-          <p class="desc">A Raspberry Pi Pico W wired across an old 330&nbsp;MHz gate remote — a relay, a tiny MicroPython web server, and the front gate becomes one more button in Home Assistant. Written in MicroPython.</p>
-          <div class="tags">
-            <span class="tag">Raspberry Pi Pico W</span>
-            <span class="tag">MicroPython</span>
-            <span class="tag">Home Assistant</span>
-            <span class="tag">Relay</span>
-          </div>
-        </div>
-        <div class="thumb">
-          <img src="img/thumbs/gate.jpg" alt="Raspberry Pi Pico W wired through a relay to a gate remote" loading="lazy">
-        </div>
-      </a>
-
-      <!-- 03 MIDI -->
-      <a class="entry reveal" href="projects/rpi-midi-controller.html">
-        <span class="idx">03</span>
-        <div class="body">
-          <p class="yr">Jun 2020 · Raspberry Pi</p>
-          <h3>Raspberry Pi MIDI Footswitch</h3>
-          <p class="desc">Four off-the-shelf footswitches on a Pi Zero's GPIO, sending MIDI Control Change messages to an Atomic Amplifire 6 — with short/long-press handling and LED feedback. Written in Python.</p>
-          <div class="tags">
-            <span class="tag">Raspberry Pi</span>
-            <span class="tag">Python</span>
-            <span class="tag">MIDI</span>
-            <span class="tag">GPIO</span>
-          </div>
-        </div>
-        <div class="thumb">
-          <img src="img/thumbs/midi.png" alt="Raspberry Pi MIDI footswitch controller inside its enclosure" loading="lazy">
-        </div>
-      </a>
-
-      <!-- 04 Ethereum bot -->
-      <a class="entry reveal" href="projects/telegram-ethereum-bot.html">
-        <span class="idx">04</span>
-        <div class="body">
-          <p class="yr">Dec 2018 · Python</p>
-          <h3>Telegram Ethereum Price Bot</h3>
-          <p class="desc">A Telegram bot that fetches the spot ETH price and the (now-defunct) "Kimchi premium" between Korean and global exchanges. Written in Python.</p>
-          <div class="tags">
-            <span class="tag">Python</span>
-            <span class="tag">Telegram</span>
-            <span class="tag">Crypto</span>
-          </div>
-        </div>
-        <div class="thumb">
-          <img src="img/thumbs/ethereum.png" alt="Ethereum Telegram bot example chat" loading="lazy">
-        </div>
-      </a>
-
-      <!-- 05 RSS reader -->
-      <a class="entry reveal" href="projects/rss-reader.html">
+    </div>
+    <p><a class="flow-action" href="projects/index.html">See the full build log</a></p>
+  </div>
+</section>
+<section class="section flow-section">
+  <div class="wrap">
+    <div class="section-head"><h2>From the archive</h2><span class="count">Python</span></div>
+    <div class="log">
+      <a class="entry" data-field="python" href="projects/rss-reader.html">
         <span class="idx">05</span>
         <div class="body">
-          <p class="yr">Aug 2017 · Python</p>
+          <p class="yr">Aug 2017; Python</p>
           <h3>Python RSS Reader</h3>
           <p class="desc">A lightweight always-on-top desktop ticker built with tkinter and feedparser, polling SGX company announcements and the Straits Times every minute and surfacing the latest entries.</p>
           <div class="tags">
@@ -242,48 +172,9 @@
           <img src="img/thumbs/rss.png" alt="Python RSS reader widget" loading="lazy">
         </div>
       </a>
-
-      <!-- 06 Plotclock -->
-      <a class="entry reveal" href="projects/plotclock.html">
-        <span class="idx">06</span>
-        <div class="body">
-          <p class="yr">Apr 2017 · 3D printing</p>
-          <h3>Plot Clock</h3>
-          <p class="desc">A 3D-printed, servo-driven mechanical arm that writes the time on a small board and wipes it clean once a minute. A remix of Joo's Plot Clock, driven by an Arduino. Built with Alex Lim.</p>
-          <div class="tags">
-            <span class="tag">3D printing</span>
-            <span class="tag">Arduino</span>
-            <span class="tag">Servos</span>
-          </div>
-        </div>
-        <div class="thumb">
-          <img src="img/thumbs/plotclock.png" alt="Assembled 3D-printed plot clock" loading="lazy">
-        </div>
-      </a>
-
-      <!-- 07 3D printer -->
-      <a class="entry reveal" href="projects/assembling-a-3d-printer.html">
-        <span class="idx">07</span>
-        <div class="body">
-          <p class="yr">Mar 2017 · 3D printing</p>
-          <h3>Assembling a 3D Printer</h3>
-          <p class="desc">Eight hours over two evenings turning a US$250 FLSUN Kossel Delta kit into a working printer — and learning how every slicer variable depends on all the others. Built with Alex Lim.</p>
-          <div class="tags">
-            <span class="tag">3D printing</span>
-            <span class="tag">Delta printer</span>
-            <span class="tag">Slic3r</span>
-          </div>
-        </div>
-        <div class="thumb">
-          <img src="img/thumbs/printer.png" alt="FLSUN Kossel Delta 3D printer, before and after assembly" loading="lazy">
-        </div>
-      </a>
-
     </div>
   </div>
 </section>
-
-<!-- ============ About ============ -->
 <section class="section about" id="about">
   <div class="wrap">
     <div class="section-head reveal">

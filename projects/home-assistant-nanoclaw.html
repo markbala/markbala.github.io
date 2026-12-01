@@ -71,6 +71,7 @@
 </script>
 </head>
 <body>
+<a class="flow-skip" href="#main">Skip to content</a>
 
 <header class="topbar">
   <div class="wrap">
@@ -79,17 +80,17 @@
       <b>Mark Balakrishnan</b>
     </a>
     <nav class="nav" aria-label="Primary">
-      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html">Home</a>
+      <a href="index.html">Projects</a>
       <a href="../index.html#about">About</a>
-      <a href="https://github.com/markbala" rel="me noopener" target="_blank">GitHub</a>
     </nav>
   </div>
 </header>
 
-<main id="main">
+<main id="main" tabindex="-1">
 <article class="article">
   <div class="wrap">
-    <a class="crumb" href="../index.html#projects">← The build log · 01</a>
+    <a class="crumb" href="index.html">All projects (1 of 7)</a>
 
     <header class="art-head">
       <div class="tags">
@@ -107,6 +108,15 @@
       </div>
     </header>
 
+    <nav class="flow-contents" aria-label="On this page">
+      <span class="mono">On this page</span>
+      <a href="#the-stack">The stack</a>
+      <a href="#things-i-ve-asked-it-over-whatsapp">Things I've asked it over WhatsApp</a>
+      <a href="#scheduled-actions">Scheduled actions</a>
+      <a href="#what-makes-this-different">What makes this different</a>
+      <a href="#code-and-details">Code &amp; details</a>
+    </nav>
+
     <figure class="art-figure">
       <img src="../img/whatsapp-demo-redacted.png" alt="WhatsApp chat with the @home agent watching the driveway camera for a second car to arrive">
       <figcaption>The agent watching the driveway cam over WhatsApp — waiting for the second car before closing the gate.</figcaption>
@@ -115,14 +125,14 @@
     <div class="art-body">
       <p class="lead">This NanoClaw agent responds to me — or anyone I allow — over WhatsApp. On its own it's a chat bot. Wired into ha-mcp, it gets the entire Home Assistant surface to work with, plus Claude's reasoning between the prompt and the action.</p>
 
-      <h2>The stack</h2>
+      <h2 id="the-stack">The stack</h2>
       <ul>
         <li><a href="https://github.com/qwibitai/nanoclaw" target="_blank" rel="noopener"><strong>NanoClaw</strong></a> — runs persistent, containerized Claude agents addressable from chat apps (WhatsApp, Telegram, Slack, Discord). Each agent has its own memory, workspace, and scheduled-task system. Built on Anthropic's Claude Agent SDK.</li>
         <li><a href="https://github.com/homeassistant-ai/ha-mcp" target="_blank" rel="noopener"><strong>ha-mcp</strong></a> — the unofficial Home Assistant MCP server. Exposes tools across services, automations, scripts, dashboards, camera snapshots, history and system health.</li>
         <li><a href="https://www.home-assistant.io" target="_blank" rel="noopener"><strong>Home Assistant</strong></a> — open-source, self-hosted home automation, running on the local network and integrating thousands of devices: cameras, sensors, lights, locks, climate, media.</li>
       </ul>
 
-      <h2>Things I've asked it over WhatsApp</h2>
+      <h2 id="things-i-ve-asked-it-over-whatsapp">Things I've asked it over WhatsApp</h2>
       <ul>
         <li><strong>Writing automations.</strong> "Turn off the entrance light if no motion is detected for 10 minutes after sunset." It writes and saves an HA automation with the right triggers, conditions and action chain.</li>
         <li><strong>Editing the dashboard.</strong> "Add a card on the main dashboard for the new motion sensor." It updates the Lovelace config with the right card type, entity and position.</li>
@@ -141,13 +151,13 @@
         <p style="margin:0">Because of Claude's reasoning, loose messages like "close gate", "what's on the driveway cam", or "flash the living room lights like a police siren for 5 seconds" all get executed reliably.</p>
       </div>
 
-      <h2>Scheduled actions</h2>
+      <h2 id="scheduled-actions">Scheduled actions</h2>
       <ul>
         <li><strong>Inside Home Assistant</strong> — automations and time-triggered scripts that persist and run even when the agent is asleep.</li>
         <li><strong>Outside, via NanoClaw</strong> — cron-like tasks that wake the agent. "Every morning at 7am, summarize the overnight logs and flag anything weird" runs daily; the agent reads the logs and pings me only if something's off.</li>
       </ul>
 
-      <h2>What makes this different</h2>
+      <h2 id="what-makes-this-different">What makes this different</h2>
       <ul>
         <li>The gap between "Alexa, turn off the light" and this is the reasoning between the prompt and the action — and the ability to debug when things don't go to plan.</li>
         <li>NanoClaw's persistent memory means the agent remembers what was asked and improves over time, learning the cameras (even the types of cars it sees) and the common requests.</li>
@@ -155,7 +165,7 @@
         <li><strong>It makes HA reachable beyond the local network.</strong> The NanoClaw and Home Assistant servers sit on the same network, so the house is reachable from anywhere via WhatsApp — no port forwarding, no VPN.</li>
       </ul>
 
-      <div class="builtwith">
+      <div class="builtwith" id="code-and-details">
         <div class="ph">Built with</div>
         <div class="chiprow">
           <a href="https://github.com/qwibitai/nanoclaw" target="_blank" rel="noopener">NanoClaw ↗</a>
@@ -164,13 +174,10 @@
         </div>
       </div>
 
-      <a class="next-link" href="pico-gate-controller.html">
-        <div>
-          <div class="k">Next in the log · 02</div>
-          <h3>Pico Gate Controller</h3>
-        </div>
-        <span class="arrow" aria-hidden="true">→</span>
-      </a>
+      <nav class="flow-pager" aria-label="Project navigation">
+        <a class="next-link" href="pico-gate-controller.html"><span><span class="k">Next (older)</span><br>Pico Gate Controller</span></a>
+        <a class="flow-secondary" href="index.html">All projects</a>
+      </nav>
     </div>
   </div>
 </article>
@@ -181,6 +188,7 @@
     <div class="foot-bottom" style="border:0;padding-top:0">
       <span>© Mark Balakrishnan 2026</span>
       <span><a href="../index.html" style="color:inherit;text-decoration:none">mark.balakrishnan.sg</a></span>
+      <a href="https://github.com/markbala" rel="me noopener">GitHub</a>
     </div>
   </div>
 </footer>
