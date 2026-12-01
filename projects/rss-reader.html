@@ -71,26 +71,27 @@
 </script>
 </head>
 <body>
+<a class="flow-skip" href="#main">Skip to content</a>
 
 <header class="topbar">
   <div class="wrap">
     <a class="brand" href="../index.html" aria-label="Mark Balakrishnan — home">
-      <span class="monogram">MB</span><b>Mark Balakrishnan</b>
+      <span class="monogram"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><use href="../img/svg/sprite.svg#monogram"></use></svg></span><b>Mark Balakrishnan</b>
     </a>
     <nav class="nav" aria-label="Primary">
-      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html">Home</a>
+      <a href="index.html">Projects</a>
       <a href="../index.html#about">About</a>
-      <a href="https://github.com/markbala" rel="me noopener" target="_blank">GitHub</a>
     </nav>
   </div>
 </header>
 
-<main id="main">
+<main id="main" tabindex="-1">
 <article class="article">
   <div class="wrap">
-    <a class="crumb" href="../index.html#projects">← The build log · 05</a>
+    <a class="crumb" href="index.html"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><use href="../img/svg/sprite.svg#arrow-left"></use></svg> All projects (5 of 7)</a>
 
-    <header class="art-head">
+    <header class="art-head load-reveal">
       <div class="tags">
         <span class="tag">Python</span>
         <span class="tag">tkinter</span>
@@ -105,6 +106,14 @@
       </div>
     </header>
 
+    <nav class="flow-contents" aria-label="On this page">
+      <span class="mono">On this page</span>
+      <a href="#what-it-does">What it does</a>
+      <a href="#libraries">Libraries</a>
+      <a href="#issues-ideas">Issues &amp; ideas</a>
+      <a href="#code-and-details">Code &amp; details</a>
+    </nav>
+
     <figure class="art-figure pad" style="text-align:center">
       <img src="../img/RSS.PNG" alt="The Python RSS reader widget floating on the desktop" style="display:inline-block;max-width:520px;width:100%">
     </figure>
@@ -112,40 +121,38 @@
     <div class="art-body">
       <p class="lead">A simple RSS reader written in Python. It floats on top of any open application and can be dragged anywhere on screen, so it never obscures anything important.</p>
 
-      <h2>What it does</h2>
+      <h2 id="what-it-does">What it does</h2>
       <ul>
         <li>Monitors two feeds: <strong>SGX company announcements</strong> and the <strong>Straits Times</strong> Singapore section.</li>
         <li>On launch it pulls the 10 latest posts from each source; thereafter each is polled once a minute for new entries.</li>
         <li>It keeps a rolling list of the 10 most recent entries per source and displays a random one for eight seconds at a time.</li>
       </ul>
 
-      <h2>Libraries</h2>
+      <h2 id="libraries">Libraries</h2>
       <ul>
         <li>Standard library — <em>tkinter</em>, <em>sys</em> and <em>random</em>.</li>
         <li>Third-party — <a href="https://pypi.python.org/pypi/feedparser" target="_blank" rel="noopener"><em>feedparser</em></a> to parse the RSS data.</li>
       </ul>
 
-      <h2>Issues &amp; ideas</h2>
+      <h2 id="issues-ideas">Issues &amp; ideas</h2>
       <ul>
         <li>Add more relevant feeds.</li>
         <li>Consider a multi-line output.</li>
         <li>No notification or alert yet when a new item arrives.</li>
       </ul>
 
-      <div class="builtwith">
+      <div class="builtwith" id="code-and-details">
         <div class="ph">Code &amp; details</div>
         <div class="chiprow">
-          <a href="https://github.com/markbala/RSS-Feed-SGX-Straits-Times" target="_blank" rel="noopener">Source on GitHub ↗</a>
+          <a href="https://github.com/markbala/RSS-Feed-SGX-Straits-Times" target="_blank" rel="noopener">Source on GitHub <svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><use href="../img/svg/sprite.svg#arrow-external"></use></svg></a>
         </div>
       </div>
 
-      <a class="next-link" href="plotclock.html">
-        <div>
-          <div class="k">Next in the log · 06</div>
-          <h3>Plot Clock</h3>
-        </div>
-        <span class="arrow" aria-hidden="true">→</span>
-      </a>
+      <nav class="flow-pager" aria-label="Project navigation">
+        <a class="next-link" href="telegram-ethereum-bot.html"><svg class="icon arrow" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><use href="../img/svg/sprite.svg#arrow-left"></use></svg><span><span class="k">Previous (newer)</span><br>Telegram Ethereum Price Bot</span></a>
+        <a class="next-link" href="plotclock.html"><span><span class="k">Next (older)</span><br>Plot Clock</span><svg class="icon arrow" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><use href="../img/svg/sprite.svg#arrow-right"></use></svg></a>
+        <a class="flow-secondary" href="index.html">All projects</a>
+      </nav>
     </div>
   </div>
 </article>
@@ -156,6 +163,7 @@
     <div class="foot-bottom" style="border:0;padding-top:0">
       <span>© Mark Balakrishnan 2017</span>
       <span><a href="../index.html" style="color:inherit;text-decoration:none">mark.balakrishnan.sg</a></span>
+      <a href="https://github.com/markbala" rel="me noopener">GitHub</a>
     </div>
   </div>
 </footer>

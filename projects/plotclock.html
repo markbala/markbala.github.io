@@ -71,26 +71,27 @@
 </script>
 </head>
 <body>
+<a class="flow-skip" href="#main">Skip to content</a>
 
 <header class="topbar">
   <div class="wrap">
     <a class="brand" href="../index.html" aria-label="Mark Balakrishnan — home">
-      <span class="monogram">MB</span><b>Mark Balakrishnan</b>
+      <span class="monogram"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><use href="../img/svg/sprite.svg#monogram"></use></svg></span><b>Mark Balakrishnan</b>
     </a>
     <nav class="nav" aria-label="Primary">
-      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html">Home</a>
+      <a href="index.html">Projects</a>
       <a href="../index.html#about">About</a>
-      <a href="https://github.com/markbala" rel="me noopener" target="_blank">GitHub</a>
     </nav>
   </div>
 </header>
 
-<main id="main">
+<main id="main" tabindex="-1">
 <article class="article">
   <div class="wrap">
-    <a class="crumb" href="../index.html#projects">← The build log · 06</a>
+    <a class="crumb" href="index.html"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><use href="../img/svg/sprite.svg#arrow-left"></use></svg> All projects (6 of 7)</a>
 
-    <header class="art-head">
+    <header class="art-head load-reveal">
       <div class="tags">
         <span class="tag">3D printing</span>
         <span class="tag">Arduino</span>
@@ -105,6 +106,13 @@
       </div>
     </header>
 
+    <nav class="flow-contents" aria-label="On this page">
+      <span class="mono">On this page</span>
+      <a href="#how-it-works">How it works</a>
+      <a href="#first-attempt">First attempt</a>
+      <a href="#second-attempt">Second attempt</a>
+    </nav>
+
     <figure class="art-figure pad" style="text-align:center">
       <video controls preload="metadata" poster="../img/Plot Clock Assembled.JPG" style="width:100%;max-width:640px;border-radius:4px">
         <source src="https://github.com/markbala/markbala.github.io/raw/master/videos/MB%20Plot%20Clock%20Video.mp4" type="video/mp4">
@@ -115,7 +123,7 @@
     <div class="art-body">
       <p class="lead">We 3D-printed and assembled a "plot clock" — a mechanical arm that writes and erases the time at fixed intervals, using a remixed version of <a href="https://www.thingiverse.com/thing:779172" target="_blank" rel="noopener">Joo's Plot Clock</a> from Thingiverse.</p>
 
-      <h2>How it works</h2>
+      <h2 id="how-it-works">How it works</h2>
       <ul>
         <li>Every plastic part is 3D-printed.</li>
         <li>Three servos drive movement along the x, y and z axes.</li>
@@ -125,7 +133,7 @@
         <li>The code can be calibrated for writing speed, lift and positioning.</li>
       </ul>
 
-      <h2>First attempt</h2>
+      <h2 id="first-attempt">First attempt</h2>
       <ul>
         <li>Before we owned a printer, we sent the original Joo STL files to a shop to print, then assembled and calibrated it over two evenings.</li>
         <li>Snags:
@@ -137,18 +145,16 @@
         </li>
       </ul>
 
-      <h2>Second attempt</h2>
+      <h2 id="second-attempt">Second attempt</h2>
       <ul>
         <li>We reprinted every part on our own FLSUN Kossel Delta and got it running reliably this time.</li>
       </ul>
 
-      <a class="next-link" href="assembling-a-3d-printer.html">
-        <div>
-          <div class="k">Next in the log · 07</div>
-          <h3>Assembling a 3D Printer</h3>
-        </div>
-        <span class="arrow" aria-hidden="true">→</span>
-      </a>
+      <nav class="flow-pager" aria-label="Project navigation">
+        <a class="next-link" href="rss-reader.html"><svg class="icon arrow" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><use href="../img/svg/sprite.svg#arrow-left"></use></svg><span><span class="k">Previous (newer)</span><br>Python RSS Reader</span></a>
+        <a class="next-link" href="assembling-a-3d-printer.html"><span><span class="k">Next (older)</span><br>Assembling a 3D Printer</span><svg class="icon arrow" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><use href="../img/svg/sprite.svg#arrow-right"></use></svg></a>
+        <a class="flow-secondary" href="index.html">All projects</a>
+      </nav>
     </div>
   </div>
 </article>
@@ -159,6 +165,7 @@
     <div class="foot-bottom" style="border:0;padding-top:0">
       <span>© Mark Balakrishnan 2017</span>
       <span><a href="../index.html" style="color:inherit;text-decoration:none">mark.balakrishnan.sg</a></span>
+      <a href="https://github.com/markbala" rel="me noopener">GitHub</a>
     </div>
   </div>
 </footer>

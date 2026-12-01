@@ -100,63 +100,43 @@
 </script>
 </head>
 <body>
+<a class="flow-skip" href="#main">Skip to content</a>
 
 <!-- ============ Top bar ============ -->
 <header class="topbar">
   <div class="wrap">
     <a class="brand" href="index.html" aria-label="Mark Balakrishnan — home">
-      <span class="monogram">MB</span>
+      <span class="monogram"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><use href="img/svg/sprite.svg#monogram"></use></svg></span>
       <b>Mark Balakrishnan</b>
     </a>
     <nav class="nav" aria-label="Primary">
-      <a href="#projects">Projects</a>
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="projects/index.html">Projects</a>
       <a href="#about">About</a>
-      <a href="https://github.com/markbala" rel="me noopener" target="_blank">GitHub</a>
-      <span class="nav loc mono hideable" style="border:0;padding:0">Singapore</span>
     </nav>
   </div>
 </header>
 
-<main id="main">
-<!-- ============ Hero ============ -->
+<main id="main" tabindex="-1">
 <section class="hero">
-  <div class="wrap">
-    <span class="kicker eyebrow">Personal log</span>
+  <div class="wrap load-reveal">
+    <p class="kicker eyebrow"><svg class="line-draw" viewBox="0 0 96 24" width="48" height="12" aria-hidden="true" focusable="false"><use href="img/svg/sprite.svg#line"></use></svg>Personal log</p>
     <h1>Mark<br><span class="light">Balakrishnan</span></h1>
-    <p class="lede">Weekend projects in home automation, <em>AI agents</em>, 3D&nbsp;printing and Python — built and documented from Singapore.</p>
-
-    <a class="status" href="#proj-nanoclaw">
-      <span class="dot" aria-hidden="true"></span>
-      <span>Currently — a Claude agent that runs my house over WhatsApp</span>
-      <span class="arrow" aria-hidden="true">→</span>
-    </a>
-
-    <dl class="hero-meta">
-      <div><dt>Based in</dt><dd>Singapore</dd></div>
-      <div><dt>Projects logged</dt><dd>Seven</dd></div>
-      <div><dt>Building</dt><dd>Home automation &amp; AI</dd></div>
-      <div><dt>Also into</dt><dd>3D printing</dd></div>
-    </dl>
+    <p class="lede">Weekend projects in home automation, AI agents, 3D printing and Python, built and documented from Singapore.</p>
+    <a class="flow-action" href="projects/index.html">Browse all 7 projects</a>
+    <a class="flow-secondary" href="#about">About this site</a>
   </div>
 </section>
-
-<!-- ============ Projects ============ -->
-<section class="section" id="projects">
+<section class="section flow-section" id="projects">
   <div class="wrap">
-    <div class="section-head reveal">
-      <h2>The build log</h2>
-      <span class="count">07 entries · newest first</span>
-    </div>
-
+    <div class="section-head"><h2>Latest project</h2><span class="count">April 2026</span></div>
     <div class="log">
-
-      <!-- 01 NanoClaw -->
-      <a class="entry reveal" id="proj-nanoclaw" href="projects/home-assistant-nanoclaw.html">
+      <a class="entry" data-field="automation" id="proj-nanoclaw" href="projects/home-assistant-nanoclaw.html">
         <span class="idx">01</span>
         <div class="body">
-          <p class="yr">Apr 2026 <span class="badge">Latest</span> · Home automation</p>
+          <p class="yr">Apr 2026 <span class="badge">Latest</span>; Home automation</p>
           <h3>Home Assistant&nbsp;+ NanoClaw</h3>
-          <p class="desc">A self-hosted Claude agent on WhatsApp, wired into Home Assistant through ha-mcp — it writes automations, reads CCTV, debugs itself, and runs the house from anywhere. No VPN, no port forwarding.</p>
+          <p class="desc">A self-hosted Claude agent on WhatsApp, wired into Home Assistant through ha-mcp.</p>
           <div class="tags">
             <span class="tag">Home Assistant</span>
             <span class="tag">NanoClaw</span>
@@ -168,68 +148,18 @@
           <img src="img/thumbs/nanoclaw.png" alt="Home Assistant and NanoClaw logos" loading="lazy">
         </div>
       </a>
-
-      <!-- 02 Pico Gate Controller -->
-      <a class="entry reveal" href="projects/pico-gate-controller.html">
-        <span class="idx">02</span>
-        <div class="body">
-          <p class="yr">Aug 2025 · Home automation</p>
-          <h3>Pico Gate Controller</h3>
-          <p class="desc">A Raspberry Pi Pico W wired across an old 330&nbsp;MHz gate remote — a relay, a tiny MicroPython web server, and the front gate becomes one more button in Home Assistant. Written in MicroPython.</p>
-          <div class="tags">
-            <span class="tag">Raspberry Pi Pico W</span>
-            <span class="tag">MicroPython</span>
-            <span class="tag">Home Assistant</span>
-            <span class="tag">Relay</span>
-          </div>
-        </div>
-        <div class="thumb">
-          <img src="img/thumbs/gate.jpg" alt="Raspberry Pi Pico W wired through a relay to a gate remote" loading="lazy">
-        </div>
-      </a>
-
-      <!-- 03 MIDI -->
-      <a class="entry reveal" href="projects/rpi-midi-controller.html">
-        <span class="idx">03</span>
-        <div class="body">
-          <p class="yr">Jun 2020 · Raspberry Pi</p>
-          <h3>Raspberry Pi MIDI Footswitch</h3>
-          <p class="desc">Four off-the-shelf footswitches on a Pi Zero's GPIO, sending MIDI Control Change messages to an Atomic Amplifire 6 — with short/long-press handling and LED feedback. Written in Python.</p>
-          <div class="tags">
-            <span class="tag">Raspberry Pi</span>
-            <span class="tag">Python</span>
-            <span class="tag">MIDI</span>
-            <span class="tag">GPIO</span>
-          </div>
-        </div>
-        <div class="thumb">
-          <img src="img/thumbs/midi.png" alt="Raspberry Pi MIDI footswitch controller inside its enclosure" loading="lazy">
-        </div>
-      </a>
-
-      <!-- 04 Ethereum bot -->
-      <a class="entry reveal" href="projects/telegram-ethereum-bot.html">
-        <span class="idx">04</span>
-        <div class="body">
-          <p class="yr">Dec 2018 · Python</p>
-          <h3>Telegram Ethereum Price Bot</h3>
-          <p class="desc">A Telegram bot that fetches the spot ETH price and the (now-defunct) "Kimchi premium" between Korean and global exchanges. Written in Python.</p>
-          <div class="tags">
-            <span class="tag">Python</span>
-            <span class="tag">Telegram</span>
-            <span class="tag">Crypto</span>
-          </div>
-        </div>
-        <div class="thumb">
-          <img src="img/thumbs/ethereum.png" alt="Ethereum Telegram bot example chat" loading="lazy">
-        </div>
-      </a>
-
-      <!-- 05 RSS reader -->
-      <a class="entry reveal" href="projects/rss-reader.html">
+    </div>
+    <p><a class="flow-action" href="projects/index.html">See the full build log</a></p>
+  </div>
+</section>
+<section class="section flow-section">
+  <div class="wrap">
+    <div class="section-head"><h2>From the archive</h2><span class="count">Python</span></div>
+    <div class="log">
+      <a class="entry" data-field="python" href="projects/rss-reader.html">
         <span class="idx">05</span>
         <div class="body">
-          <p class="yr">Aug 2017 · Python</p>
+          <p class="yr">Aug 2017; Python</p>
           <h3>Python RSS Reader</h3>
           <p class="desc">A lightweight always-on-top desktop ticker built with tkinter and feedparser, polling SGX company announcements and the Straits Times every minute and surfacing the latest entries.</p>
           <div class="tags">
@@ -242,76 +172,37 @@
           <img src="img/thumbs/rss.png" alt="Python RSS reader widget" loading="lazy">
         </div>
       </a>
-
-      <!-- 06 Plotclock -->
-      <a class="entry reveal" href="projects/plotclock.html">
-        <span class="idx">06</span>
-        <div class="body">
-          <p class="yr">Apr 2017 · 3D printing</p>
-          <h3>Plot Clock</h3>
-          <p class="desc">A 3D-printed, servo-driven mechanical arm that writes the time on a small board and wipes it clean once a minute. A remix of Joo's Plot Clock, driven by an Arduino. Built with Alex Lim.</p>
-          <div class="tags">
-            <span class="tag">3D printing</span>
-            <span class="tag">Arduino</span>
-            <span class="tag">Servos</span>
-          </div>
-        </div>
-        <div class="thumb">
-          <img src="img/thumbs/plotclock.png" alt="Assembled 3D-printed plot clock" loading="lazy">
-        </div>
-      </a>
-
-      <!-- 07 3D printer -->
-      <a class="entry reveal" href="projects/assembling-a-3d-printer.html">
-        <span class="idx">07</span>
-        <div class="body">
-          <p class="yr">Mar 2017 · 3D printing</p>
-          <h3>Assembling a 3D Printer</h3>
-          <p class="desc">Eight hours over two evenings turning a US$250 FLSUN Kossel Delta kit into a working printer — and learning how every slicer variable depends on all the others. Built with Alex Lim.</p>
-          <div class="tags">
-            <span class="tag">3D printing</span>
-            <span class="tag">Delta printer</span>
-            <span class="tag">Slic3r</span>
-          </div>
-        </div>
-        <div class="thumb">
-          <img src="img/thumbs/printer.png" alt="FLSUN Kossel Delta 3D printer, before and after assembly" loading="lazy">
-        </div>
-      </a>
-
     </div>
   </div>
 </section>
-
-<!-- ============ About ============ -->
 <section class="section about" id="about">
   <div class="wrap">
-    <div class="section-head reveal">
+    <div class="section-head">
       <h2>About</h2>
     </div>
 
     <div class="about-grid">
-      <div class="prose reveal">
+      <div class="prose">
         <p>Hi, I'm Mark. I keep this site as a place to consolidate what I'm learning and to document the things I build on weekends.</p>
         <p class="sub">It's mostly home automation, AI, 3D&nbsp;printing and Python &mdash; built and written up from Singapore.</p>
       </div>
 
-      <div class="reveal" data-delay="100">
+      <div>
         <div class="panel" style="margin-bottom:18px">
           <div class="ph"><span>Toolbox</span><span>Used for</span></div>
           <ul class="toolbox">
-            <li><span>Python</span><span>code</span></li>
-            <li><span>Claude Agent SDK · MCP</span><span>AI agents</span></li>
-            <li><span>Home Assistant</span><span>home automation</span></li>
+            <li><span>Python</span><span class="toolbox-field"><svg class="field-illustration" viewBox="0 0 128 96" width="48" height="36" aria-hidden="true" focusable="false"><use href="img/svg/sprite.svg#illustration-python"></use></svg>code</span></li>
+            <li><span>Claude Agent SDK and MCP</span><span class="toolbox-field"><svg class="field-illustration" viewBox="0 0 128 96" width="48" height="36" aria-hidden="true" focusable="false"><use href="img/svg/sprite.svg#illustration-ai"></use></svg>AI agents</span></li>
+            <li><span>Home Assistant</span><span class="toolbox-field"><svg class="field-illustration" viewBox="0 0 128 96" width="48" height="36" aria-hidden="true" focusable="false"><use href="img/svg/sprite.svg#illustration-home-automation"></use></svg>home automation</span></li>
             <li><span>Raspberry Pi · Arduino</span><span>hardware</span></li>
-            <li><span>FLSUN Kossel Delta</span><span>3D printing</span></li>
+            <li><span>FLSUN Kossel Delta</span><span class="toolbox-field"><svg class="field-illustration" viewBox="0 0 128 96" width="48" height="36" aria-hidden="true" focusable="false"><use href="img/svg/sprite.svg#illustration-3d-printing"></use></svg>3D printing</span></li>
           </ul>
         </div>
         <div class="panel">
           <div class="ph"><span>Elsewhere</span><span>Links</span></div>
           <ul class="linklist">
-            <li><a href="https://github.com/markbala" target="_blank" rel="me noopener">GitHub <span class="meta">↗</span></a></li>
-            <li><a href="https://www.dymonasiaprivateequity.com/team/mark-balakrishnan/" target="_blank" rel="me noopener">Work <span class="meta">↗</span></a></li>
+            <li><a href="https://github.com/markbala" target="_blank" rel="me noopener">GitHub <svg class="icon meta" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><use href="img/svg/sprite.svg#arrow-external"></use></svg></a></li>
+            <li><a href="https://www.dymonasiaprivateequity.com/team/mark-balakrishnan/" target="_blank" rel="me noopener">Work <svg class="icon meta" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><use href="img/svg/sprite.svg#arrow-external"></use></svg></a></li>
           </ul>
         </div>
       </div>
@@ -325,10 +216,10 @@
 <footer class="foot">
   <div class="wrap">
     <div class="foot-top">
-      <div class="foot-mark"><span class="line"><span class="prompt">&gt;_</span>note to self</span><span class="line"><span class="prompt">&gt;_</span>build something</span></div>
+      <div class="foot-mark"><span class="line"><svg class="icon prompt" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><use href="img/svg/sprite.svg#prompt"></use></svg>note to self</span><span class="line"><svg class="icon prompt" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><use href="img/svg/sprite.svg#prompt"></use></svg>build something</span></div>
       <div class="social">
         <a href="https://github.com/markbala" rel="me noopener external" target="_blank" aria-label="GitHub" title="GitHub">
-          <svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg>
+          <svg class="icon" viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false"><use href="img/svg/sprite.svg#github"></use></svg>
         </a>
       </div>
     </div>

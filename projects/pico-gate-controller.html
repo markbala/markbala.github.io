@@ -71,26 +71,27 @@
 </script>
 </head>
 <body>
+<a class="flow-skip" href="#main">Skip to content</a>
 
 <header class="topbar">
   <div class="wrap">
     <a class="brand" href="../index.html" aria-label="Mark Balakrishnan — home">
-      <span class="monogram">MB</span><b>Mark Balakrishnan</b>
+      <span class="monogram"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><use href="../img/svg/sprite.svg#monogram"></use></svg></span><b>Mark Balakrishnan</b>
     </a>
     <nav class="nav" aria-label="Primary">
-      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html">Home</a>
+      <a href="index.html">Projects</a>
       <a href="../index.html#about">About</a>
-      <a href="https://github.com/markbala" rel="me noopener" target="_blank">GitHub</a>
     </nav>
   </div>
 </header>
 
-<main id="main">
+<main id="main" tabindex="-1">
 <article class="article">
   <div class="wrap">
-    <a class="crumb" href="../index.html#projects">← The build log · 02</a>
+    <a class="crumb" href="index.html"><svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><use href="../img/svg/sprite.svg#arrow-left"></use></svg> All projects (2 of 7)</a>
 
-    <header class="art-head">
+    <header class="art-head load-reveal">
       <div class="tags">
         <span class="tag">Raspberry Pi Pico W</span>
         <span class="tag">MicroPython</span>
@@ -106,6 +107,17 @@
       </div>
     </header>
 
+    <nav class="flow-contents" aria-label="On this page">
+      <span class="mono">On this page</span>
+      <a href="#what-it-does">What it does</a>
+      <a href="#the-hardware">The hardware</a>
+      <a href="#the-web-server">The web server</a>
+      <a href="#wiring-it-into-home-assistant">Wiring it into Home Assistant</a>
+      <a href="#knowing-if-it-s-open">Knowing if it's open</a>
+      <a href="#setting-it-up">Setting it up</a>
+      <a href="#code-and-details">Code &amp; details</a>
+    </nav>
+
     <figure class="art-figure">
       <img src="../img/opt/gate-1000.jpg" alt="A Raspberry Pi Pico W wired through a single-channel relay to the contacts of a 330 MHz gate remote">
       <figcaption>The whole rig: a Pico&nbsp;W (left) driving a relay (centre) wired across the gate remote's button (right).</figcaption>
@@ -114,21 +126,21 @@
     <div class="art-body">
       <p class="lead">The gate at the end of the driveway came with a 330&nbsp;MHz remote and nothing else — no app, no network, no way for Home Assistant to touch it. A Raspberry Pi Pico&nbsp;W fixes that: it sits across the remote's button and presses it on demand.</p>
 
-      <h2>What it does</h2>
+      <h2 id="what-it-does">What it does</h2>
       <ul>
         <li>The Pico&nbsp;W runs a small <strong>MicroPython HTTP server</strong> on the local network.</li>
         <li>A single-channel relay is wired across the contacts of the existing gate remote's button. The remote still does all the RF work — the Pico just closes the contact, exactly as a thumb would.</li>
         <li>Hitting <code>/toggle_gate</code> pulses the relay for one second, the remote fires, and the gate moves. No firmware on the gate itself, nothing to reverse-engineer.</li>
       </ul>
 
-      <h2>The hardware</h2>
+      <h2 id="the-hardware">The hardware</h2>
       <ul>
         <li><strong>Raspberry Pi Pico&nbsp;W</strong> — the £6 microcontroller with WiFi, running MicroPython.</li>
         <li><strong>Single-channel relay module</strong>, driven from <code>GPIO&nbsp;20</code> (configurable in code).</li>
         <li>The <strong>original 330/433&nbsp;MHz gate remote</strong>, opened up so the relay can bridge its button.</li>
       </ul>
 
-      <h2>The web server</h2>
+      <h2 id="the-web-server">The web server</h2>
       <p>The whole thing is a handful of routes in <code>main.py</code> and <code>utils.py</code>:</p>
       <ul>
         <li><code>/</code> — a bare-bones UI page with three buttons.</li>
@@ -136,7 +148,7 @@
         <li><code>/toggle_gate</code> — pulse the relay for one second.</li>
       </ul>
 
-      <h2>Wiring it into Home Assistant</h2>
+      <h2 id="wiring-it-into-home-assistant">Wiring it into Home Assistant</h2> <!-- slop-ok: heading-case -->
       <p>The UI page is handy for testing, but the point is to never use it. Home Assistant talks to the Pico with a <code>rest_command</code>, wrapped in a script and dropped onto the dashboard as a button:</p>
       <pre style="background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;overflow:auto;font-family:var(--font-mono);font-size:.8rem;line-height:1.5;margin:18px 0"><code>rest_command:
   toggle_gate:
@@ -144,10 +156,10 @@
     method: GET</code></pre>
       <p>From there it's just another entity, which means it inherits everything Home Assistant already talks to. I expose it to <strong>Apple&nbsp;Home</strong>, so the gate opens from the Home app, a Siri command or a Shortcuts automation — and, of course, from the <a href="home-assistant-nanoclaw.html">WhatsApp agent elsewhere in this log</a> when it decides the second car has parked. The Pico is the bit of hardware that lets all of that actually move the gate.</p>
 
-      <h2>Knowing if it's open</h2>
+      <h2 id="knowing-if-it-s-open">Knowing if it's open</h2>
       <p>Pulsing the remote is fire-and-forget — it presses the button but has no idea whether the gate actually moved. So the gate is also paired with a <strong>magnetic reed switch</strong> in Home Assistant: a contact sensor that reports whether it's open or closed. That gives the otherwise 'dumb' gate a real status — something to show on the dashboard, warn me if it's been left open, or let an automation check the state before it fires.</p>
 
-      <h2>Setting it up</h2>
+      <h2 id="setting-it-up">Setting it up</h2>
       <ul>
         <li>Flash MicroPython onto the Pico&nbsp;W.</li>
         <li>Clone the repo, copy <code>secrets.example.py</code> to <code>secrets.py</code> and drop in your WiFi credentials.</li>
@@ -162,22 +174,20 @@
 
       <p class="sub" style="margin-top:28px">Adapted for everyday use from initial code by Vivian Balakrishnan. MIT licensed.</p>
 
-      <div class="builtwith">
+      <div class="builtwith" id="code-and-details">
         <div class="ph">Code &amp; details</div>
         <div class="chiprow">
-          <a href="https://github.com/markbala/pico-gate-controller" target="_blank" rel="noopener">Source on GitHub ↗</a>
-          <a href="https://micropython.org" target="_blank" rel="noopener">MicroPython ↗</a>
-          <a href="https://www.home-assistant.io" target="_blank" rel="noopener">Home Assistant ↗</a>
+          <a href="https://github.com/markbala/pico-gate-controller" target="_blank" rel="noopener">Source on GitHub <svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><use href="../img/svg/sprite.svg#arrow-external"></use></svg></a>
+          <a href="https://micropython.org" target="_blank" rel="noopener">MicroPython <svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><use href="../img/svg/sprite.svg#arrow-external"></use></svg></a>
+          <a href="https://www.home-assistant.io" target="_blank" rel="noopener">Home Assistant <svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><use href="../img/svg/sprite.svg#arrow-external"></use></svg></a>
         </div>
       </div>
 
-      <a class="next-link" href="rpi-midi-controller.html">
-        <div>
-          <div class="k">Next in the log · 03</div>
-          <h3>Raspberry Pi MIDI Footswitch</h3>
-        </div>
-        <span class="arrow" aria-hidden="true">→</span>
-      </a>
+      <nav class="flow-pager" aria-label="Project navigation">
+        <a class="next-link" href="home-assistant-nanoclaw.html"><svg class="icon arrow" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><use href="../img/svg/sprite.svg#arrow-left"></use></svg><span><span class="k">Previous (newer)</span><br>Home Assistant and NanoClaw</span></a>
+        <a class="next-link" href="rpi-midi-controller.html"><span><span class="k">Next (older)</span><br>Raspberry Pi MIDI Footswitch</span><svg class="icon arrow" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><use href="../img/svg/sprite.svg#arrow-right"></use></svg></a>
+        <a class="flow-secondary" href="index.html">All projects</a>
+      </nav>
     </div>
   </div>
 </article>
@@ -188,6 +198,7 @@
     <div class="foot-bottom" style="border:0;padding-top:0">
       <span>© Mark Balakrishnan 2025</span>
       <span><a href="../index.html" style="color:inherit;text-decoration:none">mark.balakrishnan.sg</a></span>
+      <a href="https://github.com/markbala" rel="me noopener">GitHub</a>
     </div>
   </div>
 </footer>
