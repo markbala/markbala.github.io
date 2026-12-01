@@ -53,3 +53,17 @@ class TestLinkChecker(unittest.TestCase):
             for reference in ('missing.css', 'Asset.png', '#missing', 'missing.png'):
                 self.assertIn(reference, result.stdout)
             self.assertIn('4 broken', result.stdout)
+
+    def test_trailing_slash_after_file_is_broken(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / 'asset.png').touch()
+            (root / 'index.html').write_text('''
+                <img src="asset.png/">
+                <a href="index.html/">broken page</a>
+            ''')
+            result = run_check(root)
+            self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+            self.assertIn("src='asset.png/': missing file", result.stdout)
+            self.assertIn("href='index.html/': missing file", result.stdout)
+            self.assertIn('2 broken', result.stdout)

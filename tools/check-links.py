@@ -27,7 +27,8 @@ class Page(HTMLParser):
 def exact_file(root, url_path):
     # Match URL case even on a case-insensitive development filesystem.
     path = root
-    for part in unquote(url_path).split('/'):
+    decoded_path = unquote(url_path)
+    for part in decoded_path.split('/'):
         if not part or part == '.':
             continue
         if part == '..' or not path.is_dir():
@@ -39,6 +40,8 @@ def exact_file(root, url_path):
         if 'index.html' not in {child.name for child in path.iterdir()}:
             return None
         path = path / 'index.html'
+    elif decoded_path.endswith('/'):
+        return None
     return path if path.is_file() else None
 
 
