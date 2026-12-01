@@ -87,7 +87,7 @@ def load(path):
 
 PAGES = {f: load(f) for f in sorted([ROOT / "index.html", *(ROOT / "projects").glob("*.html")])}
 ALL_HTML = {f: load(f) for f in sorted([*ROOT.glob("*.html"), *(ROOT / "projects").glob("*.html")])}
-STUBS = {f: p for f, p in ALL_HTML.items() if f.parent == ROOT and f.name != "index.html"}
+STUBS = {f: p for f, p in ALL_HTML.items() if f.parent == ROOT and "refresh" in p.meta}
 
 
 def expected_canonical(f):
@@ -103,6 +103,8 @@ def resolve(from_file, href):
     if u.scheme or u.netloc:
         if f"{u.scheme}://{u.netloc}" != SITE:
             return None
+        base = ROOT / unquote(u.path.lstrip("/"))
+    elif u.path.startswith("/"):
         base = ROOT / unquote(u.path.lstrip("/"))
     elif u.path:
         base = (from_file.parent / unquote(u.path)).resolve()
@@ -147,6 +149,25 @@ class TestPages(unittest.TestCase):
                 self.assertNotIn("noindex", p.meta.get("robots", ""))
                 self.assertNotIn(c, seen)
                 seen.add(c)
+
+    def test_legacy_stub_collection(self):
+        self.assertEqual({f.name for f in STUBS}, {
+            "RPi-Midi-Controller.html", "RSS-reader.html",
+            "assembling-a-3d-printer.html", "home-assistant-nanoclaw.html",
+            "plotclock.html",
+        })
+
+    def test_404_page(self):
+        p = ALL_HTML[ROOT / "404.html"]
+        self.assertIn("noindex", p.meta.get("robots", ""))
+        self.assertNotIn("refresh", p.meta)
+        self.assertIsNone(p.canonical())
+        self.assertEqual(p.mains, 1)
+        self.assertIn("/", p.hrefs)
+        self.assertIn("/#projects", p.hrefs)
+        self.assertIn({"rel": "stylesheet", "href": "/css/site.css"}, p.links)
+        for url in p.hrefs + p.srcs + [l["href"] for l in p.links]:
+            self.assertTrue(url.startswith("/") and not url.startswith("//"), url)
 
     def test_legacy_stubs(self):
         for f, p in STUBS.items():
@@ -217,9 +238,15 @@ class TestStructuredData(unittest.TestCase):
 
 
 class TestLinks(unittest.TestCase):
+    def test_root_relative_urls(self):
+        page = ROOT / "projects" / "rss-reader.html"
+        self.assertEqual(resolve(page, "/"), (ROOT / "index.html", ""))
+        self.assertEqual(resolve(page, "/#projects"), (ROOT / "index.html", "projects"))
+        self.assertEqual(resolve(page, "/css/site.css"), (ROOT / "css/site.css", ""))
+
     def test_internal_links_anchors_assets(self):
         for f, p in ALL_HTML.items():
-            for href in p.hrefs + p.srcs:
+            for href in p.hrefs + p.srcs + [l["href"] for l in p.links if "href" in l]:
                 r = resolve(f, href)
                 if r is None:
                     continue
