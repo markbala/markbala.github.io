@@ -19,3 +19,4 @@ Note: llms.txt is an optional, nonstandard, community-proposed convention. Crawl
 - [Home page](https://mark.balakrishnan.sg/): Overview of all projects and an About section.
 - [Sitemap](https://mark.balakrishnan.sg/sitemap.xml): XML sitemap of the indexable pages.
 - [GitHub profile](https://github.com/markbala): Source code for the projects.
+- [Atom feed](https://mark.balakrishnan.sg/feed.xml): Project summaries and update dates for feed readers.
