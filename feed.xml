@@ -1,0 +1,61 @@
+<?xml version='1.0' encoding='utf-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Weekend build log</title>
+  <id>https://mark.balakrishnan.sg/</id>
+  <link href="https://mark.balakrishnan.sg/" rel="alternate" />
+  <link href="https://mark.balakrishnan.sg/feed.xml" rel="self" type="application/atom+xml" />
+  <updated>2026-12-01T23:56:23Z</updated>
+  <author>
+    <name>Mark Balakrishnan</name>
+  </author>
+  <entry>
+    <title>Home Assistant + NanoClaw</title>
+    <id>https://mark.balakrishnan.sg/projects/home-assistant-nanoclaw.html</id>
+    <link href="https://mark.balakrishnan.sg/projects/home-assistant-nanoclaw.html" rel="alternate" />
+    <updated>2026-12-01T23:56:23Z</updated>
+    <summary>A self-hosted Claude agent on WhatsApp that controls Home Assistant via ha-mcp — reasoning between the prompt and the action. (Published April 2026.)</summary>
+  </entry>
+  <entry>
+    <title>Pico Gate Controller</title>
+    <id>https://mark.balakrishnan.sg/projects/pico-gate-controller.html</id>
+    <link href="https://mark.balakrishnan.sg/projects/pico-gate-controller.html" rel="alternate" />
+    <updated>2026-12-01T23:56:23Z</updated>
+    <summary>A Raspberry Pi Pico W wired across an old gate remote — a relay, a tiny MicroPython web server, and the front gate becomes one more button in Home Assistant. (Published August 2025.)</summary>
+  </entry>
+  <entry>
+    <title>Raspberry Pi MIDI Footswitch Controller</title>
+    <id>https://mark.balakrishnan.sg/projects/rpi-midi-controller.html</id>
+    <link href="https://mark.balakrishnan.sg/projects/rpi-midi-controller.html" rel="alternate" />
+    <updated>2026-12-01T23:56:23Z</updated>
+    <summary>Build log for a Raspberry Pi Zero MIDI footswitch controller in Python: GPIO footswitches, USB-MIDI output, short/long-press handling and LED feedback. (Published June 2020.)</summary>
+  </entry>
+  <entry>
+    <title>Telegram Ethereum Price Bot</title>
+    <id>https://mark.balakrishnan.sg/projects/telegram-ethereum-bot.html</id>
+    <link href="https://mark.balakrishnan.sg/projects/telegram-ethereum-bot.html" rel="alternate" />
+    <updated>2026-12-01T23:56:23Z</updated>
+    <summary>A Python Telegram bot that reports the live ETH price and the spread between a Singapore and a Korean exchange — the 'Kimchi premium' in one command. (Published December 2018.)</summary>
+  </entry>
+  <entry>
+    <title>Python RSS Reader</title>
+    <id>https://mark.balakrishnan.sg/projects/rss-reader.html</id>
+    <link href="https://mark.balakrishnan.sg/projects/rss-reader.html" rel="alternate" />
+    <updated>2026-12-01T23:56:23Z</updated>
+    <summary>A lightweight Python RSS reader using tkinter and feedparser, polling SGX company announcements and Straits Times Singapore feeds. (Published August 2017.)</summary>
+  </entry>
+  <entry>
+    <title>Plot Clock</title>
+    <id>https://mark.balakrishnan.sg/projects/plotclock.html</id>
+    <link href="https://mark.balakrishnan.sg/projects/plotclock.html" rel="alternate" />
+    <updated>2026-12-01T23:56:23Z</updated>
+    <summary>3D-printing and assembling Joo's Plot Clock — a servo-driven mechanical arm that writes the time on a board and erases it once a minute. (Published April 2017.)</summary>
+  </entry>
+  <entry>
+    <title>Assembling a 3D Printer</title>
+    <id>https://mark.balakrishnan.sg/projects/assembling-a-3d-printer.html</id>
+    <link href="https://mark.balakrishnan.sg/projects/assembling-a-3d-printer.html" rel="alternate" />
+    <updated>2026-12-01T23:56:23Z</updated>
+    <published>2017-03-14T00:00:00Z</published>
+    <summary>Build log: assembling a FLSUN Kossel Delta 3D printer kit, with notes on hardware, calibration, slicing with Slic3r &amp; Repetier Host, and lessons learned.</summary>
+  </entry>
+</feed>

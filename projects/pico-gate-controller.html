@@ -14,24 +14,26 @@
 <meta property="og:title" content="Pico Gate Controller — Mark Balakrishnan">
 <meta property="og:description" content="A Raspberry Pi Pico W wired across an old gate remote — a relay, a tiny MicroPython web server, and the front gate becomes one more button in Home Assistant.">
 <meta property="og:url" content="https://mark.balakrishnan.sg/projects/pico-gate-controller.html">
-<meta property="og:image" content="https://mark.balakrishnan.sg/img/og-image.png">
+<meta property="og:image" content="https://mark.balakrishnan.sg/img/og/pico-gate-controller.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Raspberry Pi Pico W wired through a relay to a gate remote">
 <meta property="og:locale" content="en_SG">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Pico Gate Controller">
 <meta name="twitter:description" content="A Raspberry Pi Pico W wired across an old gate remote — a relay, a tiny MicroPython web server, and the front gate becomes one more button in Home Assistant.">
-<meta name="twitter:image" content="https://mark.balakrishnan.sg/img/og-image.png">
+<meta name="twitter:image" content="https://mark.balakrishnan.sg/img/og/pico-gate-controller.jpg">
+<meta name="twitter:image:alt" content="Raspberry Pi Pico W wired through a relay to a gate remote">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap" rel="stylesheet">
+<link rel="alternate" type="application/atom+xml" title="Weekend build log" href="/feed.xml">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="../css/site.css">
-<script>
-(function(){try{var d=document.documentElement;var t=localStorage.getItem('mb-theme');if(t==='carbon')d.setAttribute('data-theme','carbon');var a=localStorage.getItem('mb-accent'),m={racing:'#0B4228',vermilion:'#B23A1E',cobalt:'#1F3A6B',plum:'#5B2A4E'};var v=a?(a[0]==='#'?a:m[a]):'#0B4228';if(v)d.style.setProperty('--accent-base',v);}catch(e){}})();
-</script>
+<script src="../js/theme-init.js"></script>
 
 <script type="application/ld+json">
 {
@@ -41,7 +43,7 @@
       "@type": "TechArticle",
       "headline": "Pico Gate Controller",
       "description": "A Raspberry Pi Pico W wired across an old gate remote — a relay, a tiny MicroPython web server, and the front gate becomes one more button in Home Assistant.",
-      "image": "https://mark.balakrishnan.sg/img/opt/gate-1000.jpg",
+      "image": "https://mark.balakrishnan.sg/img/og/pico-gate-controller.jpg",
       "datePublished": "2025-08",
       "author": { "@type": "Person", "@id": "https://mark.balakrishnan.sg/#mark", "name": "Mark Balakrishnan", "url": "https://mark.balakrishnan.sg/" },
       "publisher": { "@type": "Person", "@id": "https://mark.balakrishnan.sg/#mark", "name": "Mark Balakrishnan" },
@@ -53,7 +55,7 @@
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Build log", "item": "https://mark.balakrishnan.sg/" },
+        { "@type": "ListItem", "position": 1, "name": "Build log", "item": "https://mark.balakrishnan.sg/projects/index.html" },
         { "@type": "ListItem", "position": 2, "name": "Pico Gate Controller", "item": "https://mark.balakrishnan.sg/projects/pico-gate-controller.html" }
       ]
     }
@@ -62,16 +64,11 @@
 </script>
 
 <!-- Google Analytics -->
+<script src="../js/analytics.js"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NMM6QZ9JRS"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-NMM6QZ9JRS');
-</script>
 </head>
 <body>
-<a class="flow-skip" href="#main">Skip to content</a>
+<a class="flow-skip" href="#main">Skip to main content</a>
 
 <header class="topbar">
   <div class="wrap">
@@ -119,7 +116,7 @@
     </nav>
 
     <figure class="art-figure">
-      <img src="../img/opt/gate-1000.jpg" alt="A Raspberry Pi Pico W wired through a single-channel relay to the contacts of a 330 MHz gate remote">
+      <img src="../img/opt/gate-1000.jpg" alt="A Raspberry Pi Pico W wired through a single-channel relay to the contacts of a 330 MHz gate remote" width="1000" height="750" decoding="async">
       <figcaption>The whole rig: a Pico&nbsp;W (left) driving a relay (centre) wired across the gate remote's button (right).</figcaption>
     </figure>
 
@@ -150,7 +147,7 @@
 
       <h2 id="wiring-it-into-home-assistant">Wiring it into Home Assistant</h2> <!-- slop-ok: heading-case -->
       <p>The UI page is handy for testing, but the point is to never use it. Home Assistant talks to the Pico with a <code>rest_command</code>, wrapped in a script and dropped onto the dashboard as a button:</p>
-      <pre style="background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;overflow:auto;font-family:var(--font-mono);font-size:.8rem;line-height:1.5;margin:18px 0"><code>rest_command:
+      <pre class="code-example"><code>rest_command:
   toggle_gate:
     url: "http://&lt;PICO_IP&gt;/toggle_gate"
     method: GET</code></pre>
@@ -169,23 +166,23 @@
 
       <div class="callout">
         <div class="ph">Don't put this on the internet</div>
-        <p style="margin:0">It's plain HTTP with no authentication — anyone who can reach the IP can open the gate. Keep it on the LAN, behind a VPN or reverse proxy. Never port-forward it.</p>
+        <p class="no-margin">It's plain HTTP with no authentication. Anyone who can reach the IP can open the gate. Keep it on the LAN, behind a VPN or reverse proxy. Never port-forward it.</p>
       </div>
 
-      <p class="sub" style="margin-top:28px">Adapted for everyday use from initial code by Vivian Balakrishnan. MIT licensed.</p>
+      <p class="article-license">MIT licensed.</p>
 
       <div class="builtwith" id="code-and-details">
         <div class="ph">Code &amp; details</div>
         <div class="chiprow">
-          <a href="https://github.com/markbala/pico-gate-controller" target="_blank" rel="noopener">Source on GitHub <svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><use href="../img/svg/sprite.svg#arrow-external"></use></svg></a>
+          <a href="https://github.com/markbala/pico-gate-controller" target="_blank" rel="noopener">Pico Gate Controller source on GitHub <svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><use href="../img/svg/sprite.svg#arrow-external"></use></svg></a>
           <a href="https://micropython.org" target="_blank" rel="noopener">MicroPython <svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><use href="../img/svg/sprite.svg#arrow-external"></use></svg></a>
           <a href="https://www.home-assistant.io" target="_blank" rel="noopener">Home Assistant <svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><use href="../img/svg/sprite.svg#arrow-external"></use></svg></a>
         </div>
       </div>
 
       <nav class="flow-pager" aria-label="Project navigation">
-        <a class="next-link" href="home-assistant-nanoclaw.html"><svg class="icon arrow" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><use href="../img/svg/sprite.svg#arrow-left"></use></svg><span><span class="k">Previous (newer)</span><br>Home Assistant and NanoClaw</span></a>
-        <a class="next-link" href="rpi-midi-controller.html"><span><span class="k">Next (older)</span><br>Raspberry Pi MIDI Footswitch</span><svg class="icon arrow" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><use href="../img/svg/sprite.svg#arrow-right"></use></svg></a>
+        <a class="next-link" href="home-assistant-nanoclaw.html"><svg class="icon arrow" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><use href="../img/svg/sprite.svg#arrow-left"></use></svg><span><span class="k">Previous (newer)</span><br>Home Assistant &#43; NanoClaw</span></a>
+        <a class="next-link" href="rpi-midi-controller.html"><span><span class="k">Next (older)</span><br>Raspberry Pi MIDI Footswitch Controller</span><svg class="icon arrow" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><use href="../img/svg/sprite.svg#arrow-right"></use></svg></a>
         <a class="flow-secondary" href="index.html">All projects</a>
       </nav>
     </div>
@@ -195,12 +192,13 @@
 
 <footer class="foot">
   <div class="wrap">
-    <div class="foot-bottom" style="border:0;padding-top:0">
+    <div class="foot-bottom foot-bottom-compact">
       <span>© Mark Balakrishnan 2025</span>
-      <span><a href="../index.html" style="color:inherit;text-decoration:none">mark.balakrishnan.sg</a></span>
+      <span><a href="../index.html" class="foot-home-link">mark.balakrishnan.sg</a></span>
       <a href="https://github.com/markbala" rel="me noopener">GitHub</a>
     </div>
   </div>
+  <div class="wrap foot-privacy">Privacy: this site uses Google Analytics (GA4), which may set cookies and collect usage data. Cloudflare serves the site. Google Fonts supplies fonts. Theme, accent and typeface preferences are stored locally in your browser.</div>
 </footer>
 
 <script src="../js/site.js"></script>

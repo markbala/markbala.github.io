@@ -31,11 +31,13 @@ class Page(HTMLParser):
         self.meta, self.links, self.hrefs, self.srcs = {}, [], [], []
         self.headings, self.ids, self.jsonld = [], set(), []
         self.mains = 0
+        self.elements = []
         self._cur = None
         self._buf = []
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        self.elements.append((tag, a))
         if "id" in a:
             self.ids.add(a["id"])
         if tag == "main":
@@ -86,8 +88,10 @@ def load(path):
 
 
 PAGES = {f: load(f) for f in sorted([ROOT / "index.html", *(ROOT / "projects").glob("*.html")])}
+COLLECTION = ROOT / "projects/index.html"
+ARTICLES = {f: p for f, p in PAGES.items() if f not in (ROOT / "index.html", COLLECTION)}
 ALL_HTML = {f: load(f) for f in sorted([*ROOT.glob("*.html"), *(ROOT / "projects").glob("*.html")])}
-STUBS = {f: p for f, p in ALL_HTML.items() if f.parent == ROOT and f.name != "index.html"}
+STUBS = {f: p for f, p in ALL_HTML.items() if f.parent == ROOT and "refresh" in p.meta}
 
 
 def expected_canonical(f):
@@ -103,6 +107,8 @@ def resolve(from_file, href):
     if u.scheme or u.netloc:
         if f"{u.scheme}://{u.netloc}" != SITE:
             return None
+        base = ROOT / unquote(u.path.lstrip("/"))
+    elif u.path.startswith("/"):
         base = ROOT / unquote(u.path.lstrip("/"))
     elif u.path:
         base = (from_file.parent / unquote(u.path)).resolve()
@@ -148,6 +154,66 @@ class TestPages(unittest.TestCase):
                 self.assertNotIn(c, seen)
                 seen.add(c)
 
+    def test_page_pass_assets_and_csp_markup(self):
+        for f, p in ALL_HTML.items():
+            with self.subTest(page=f.relative_to(ROOT)):
+                for tag, attrs in p.elements:
+                    self.assertNotIn("style", attrs)
+                    self.assertFalse(any(key.startswith("on") for key in attrs), attrs)
+                    if tag == "script":
+                        self.assertTrue(attrs.get("src") or attrs.get("type") == "application/ld+json", attrs)
+                    if tag == "img":
+                        for dimension in ("width", "height"):
+                            self.assertGreater(int(attrs[dimension]), 0)
+                        self.assertEqual(attrs.get("decoding"), "async")
+                if f not in PAGES:
+                    continue
+                self.assertIn({"rel": "alternate", "type": "application/atom+xml",
+                               "title": "Weekend build log", "href": "/feed.xml"}, p.links)
+                self.assertIn({"rel": "manifest", "href": "/site.webmanifest"}, p.links)
+                self.assertEqual(p.meta["twitter:image:alt"], p.meta["og:image:alt"])
+                scripts = [a for tag, a in p.elements if tag == "script" and a.get("src")]
+                prefix = "" if f == ROOT / "index.html" else "../"
+                self.assertEqual(scripts[0], {"src": prefix + "js/theme-init.js"})
+                self.assertEqual(scripts[1], {"src": prefix + "js/analytics.js"})
+                self.assertIn("async", scripts[2])
+                self.assertTrue(scripts[2]["src"].startswith("https://www.googletagmanager.com/gtag/js?"))
+                self.assertEqual(scripts[3], {"src": prefix + "js/site.js"})
+                self.assertEqual(len(scripts), 4)
+                body = f.read_text(encoding="utf-8")
+                for term in ("Google Analytics", "Cloudflare", "Google Fonts", "stored locally"):
+                    self.assertIn(term, body)
+
+    def test_plotclock_local_video(self):
+        p = PAGES[ROOT / "projects/plotclock.html"]
+        video, = [a for tag, a in p.elements if tag == "video"]
+        self.assertIn("controls", video)
+        self.assertEqual((video["width"], video["height"]), ("640", "352"))
+        self.assertEqual(video["poster"], "../img/Plot Clock Assembled.JPG")
+        source, = [a for tag, a in p.elements if tag == "source"]
+        self.assertEqual(source["src"], "../videos/MB%20Plot%20Clock%20Video.mp4")
+
+    def test_legacy_stub_collection(self):
+        self.assertEqual({f.name for f in STUBS}, {
+            "RPi-Midi-Controller.html", "RSS-reader.html",
+            "assembling-a-3d-printer.html", "home-assistant-nanoclaw.html",
+            "plotclock.html",
+        })
+
+    def test_404_page(self):
+        p = ALL_HTML[ROOT / "404.html"]
+        self.assertIn("noindex", p.meta.get("robots", ""))
+        self.assertNotIn("refresh", p.meta)
+        self.assertIsNone(p.canonical())
+        self.assertEqual(p.mains, 1)
+        self.assertIn("/", p.hrefs)
+        self.assertIn("/#projects", p.hrefs)
+        self.assertIn({"rel": "stylesheet", "href": "/css/site.css"}, p.links)
+        self.assertEqual(p.hrefs[0], "#main")
+        self.assertIn("main", p.ids)
+        for url in p.hrefs[1:] + p.srcs + [l["href"] for l in p.links]:
+            self.assertTrue(url.startswith("/") and not url.startswith("//"), url)
+
     def test_legacy_stubs(self):
         for f, p in STUBS.items():
             with self.subTest(f=f.name):
@@ -188,17 +254,17 @@ class TestStructuredData(unittest.TestCase):
     def test_index_graph(self):
         g = self.graph(PAGES[ROOT / "index.html"])
         by_type = {n["@type"]: n for n in g}
-        self.assertEqual(set(by_type), {"Person", "WebSite", "ItemList"})
-        listed = [i["url"] for i in by_type["ItemList"]["itemListElement"]]
-        self.assertEqual(
-            sorted(listed),
-            sorted(expected_canonical(f) for f in PAGES if f.name != "index.html"),
-        )
+        self.assertEqual(set(by_type), {"Person", "WebSite"})
+        collection = {n["@type"]: n for n in self.graph(PAGES[COLLECTION])}
+        self.assertEqual(set(collection), {"CollectionPage", "ItemList"})
+        self.assertEqual(collection["CollectionPage"]["@id"], expected_canonical(COLLECTION))
+        self.assertEqual(collection["CollectionPage"]["mainEntity"]["@id"], collection["ItemList"]["@id"])
+        self.assertEqual(by_type["WebSite"]["mainEntity"]["@id"], collection["ItemList"]["@id"])
+        listed = [i["url"] for i in collection["ItemList"]["itemListElement"]]
+        self.assertEqual(sorted(listed), sorted(expected_canonical(f) for f in ARTICLES))
 
     def test_article_graphs(self):
-        for f, p in PAGES.items():
-            if f.name == "index.html":
-                continue
+        for f, p in ARTICLES.items():
             with self.subTest(f=f.name):
                 g = {n["@type"]: n for n in self.graph(p)}
                 art, crumbs = g["TechArticle"], g["BreadcrumbList"]
@@ -209,6 +275,7 @@ class TestStructuredData(unittest.TestCase):
                 self.assertEqual(art["isPartOf"]["@id"], SITE + "/#website")
                 items = crumbs["itemListElement"]
                 self.assertEqual([i["position"] for i in items], list(range(1, len(items) + 1)))
+                self.assertEqual(items[0]["item"], expected_canonical(COLLECTION))
                 self.assertEqual(items[-1]["item"], url)
                 # image must be a local file on this site
                 img = art["image"]
@@ -217,9 +284,15 @@ class TestStructuredData(unittest.TestCase):
 
 
 class TestLinks(unittest.TestCase):
+    def test_root_relative_urls(self):
+        page = ROOT / "projects" / "rss-reader.html"
+        self.assertEqual(resolve(page, "/"), (ROOT / "index.html", ""))
+        self.assertEqual(resolve(page, "/#projects"), (ROOT / "index.html", "projects"))
+        self.assertEqual(resolve(page, "/css/site.css"), (ROOT / "css/site.css", ""))
+
     def test_internal_links_anchors_assets(self):
         for f, p in ALL_HTML.items():
-            for href in p.hrefs + p.srcs:
+            for href in p.hrefs + p.srcs + [l["href"] for l in p.links if "href" in l]:
                 r = resolve(f, href)
                 if r is None:
                     continue
@@ -257,7 +330,7 @@ class TestRobotsAndLlms(unittest.TestCase):
                     self.assertTrue(target.is_file(), url)
         # every project page is listed
         for f in PAGES:
-            if f.name != "index.html":
+            if f != ROOT / "index.html":
                 self.assertIn(expected_canonical(f), text)
 
 

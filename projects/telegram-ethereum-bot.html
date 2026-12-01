@@ -14,24 +14,26 @@
 <meta property="og:title" content="Telegram Ethereum Price Bot — Mark Balakrishnan">
 <meta property="og:description" content="A Python Telegram bot that reports the live ETH price and the spread between a Singapore and a Korean exchange — the 'Kimchi premium' in one command.">
 <meta property="og:url" content="https://mark.balakrishnan.sg/projects/telegram-ethereum-bot.html">
-<meta property="og:image" content="https://mark.balakrishnan.sg/img/og-image.png">
+<meta property="og:image" content="https://mark.balakrishnan.sg/img/og/telegram-ethereum-bot.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ethereum Telegram bot example chat">
 <meta property="og:locale" content="en_SG">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Telegram Ethereum Price Bot">
 <meta name="twitter:description" content="A Python Telegram bot that reports the live ETH price and the spread between a Singapore and a Korean exchange — the 'Kimchi premium' in one command.">
-<meta name="twitter:image" content="https://mark.balakrishnan.sg/img/og-image.png">
+<meta name="twitter:image" content="https://mark.balakrishnan.sg/img/og/telegram-ethereum-bot.jpg">
+<meta name="twitter:image:alt" content="Ethereum Telegram bot example chat">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap" rel="stylesheet">
+<link rel="alternate" type="application/atom+xml" title="Weekend build log" href="/feed.xml">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="../css/site.css">
-<script>
-(function(){try{var d=document.documentElement;var t=localStorage.getItem('mb-theme');if(t==='carbon')d.setAttribute('data-theme','carbon');var a=localStorage.getItem('mb-accent'),m={racing:'#0B4228',vermilion:'#B23A1E',cobalt:'#1F3A6B',plum:'#5B2A4E'};var v=a?(a[0]==='#'?a:m[a]):'#0B4228';if(v)d.style.setProperty('--accent-base',v);}catch(e){}})();
-</script>
+<script src="../js/theme-init.js"></script>
 
 <script type="application/ld+json">
 {
@@ -41,7 +43,7 @@
       "@type": "TechArticle",
       "headline": "Telegram Ethereum Price Bot",
       "description": "A Python Telegram bot that reports the live ETH price and the spread between a Singapore and a Korean exchange — the 'Kimchi premium' in one command.",
-      "image": "https://mark.balakrishnan.sg/img/og-image.png",
+      "image": "https://mark.balakrishnan.sg/img/og/telegram-ethereum-bot.jpg",
       "datePublished": "2018-12",
       "author": { "@type": "Person", "@id": "https://mark.balakrishnan.sg/#mark", "name": "Mark Balakrishnan", "url": "https://mark.balakrishnan.sg/" },
       "publisher": { "@type": "Person", "@id": "https://mark.balakrishnan.sg/#mark", "name": "Mark Balakrishnan" },
@@ -53,7 +55,7 @@
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Build log", "item": "https://mark.balakrishnan.sg/" },
+        { "@type": "ListItem", "position": 1, "name": "Build log", "item": "https://mark.balakrishnan.sg/projects/index.html" },
         { "@type": "ListItem", "position": 2, "name": "Telegram Ethereum Price Bot", "item": "https://mark.balakrishnan.sg/projects/telegram-ethereum-bot.html" }
       ]
     }
@@ -62,16 +64,11 @@
 </script>
 
 <!-- Google Analytics -->
+<script src="../js/analytics.js"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NMM6QZ9JRS"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-NMM6QZ9JRS');
-</script>
 </head>
 <body>
-<a class="flow-skip" href="#main">Skip to content</a>
+<a class="flow-skip" href="#main">Skip to main content</a>
 
 <header class="topbar">
   <div class="wrap">
@@ -98,7 +95,7 @@
         <span class="tag">Crypto</span>
       </div>
       <h1>Telegram Ethereum Price Bot</h1>
-      <p class="standfirst">One command, <code style="font-family:var(--font-mono);font-size:.9em">/ether</code>, returns the live ETH price and the spread between a Singapore and a Korean exchange — the "Kimchi premium" at a glance.</p>
+      <p class="standfirst">One command, <code class="code-small">/ether</code>, returns the live ETH price and the spread between a Singapore and a Korean exchange, the "Kimchi premium".</p>
       <div class="art-meta">
         <div><span class="k">Published</span>December 2018</div>
         <div><span class="k">By</span>Mark Bala</div>
@@ -114,9 +111,9 @@
       <a href="#code-and-details">Code &amp; details</a>
     </nav>
 
-    <figure class="art-figure pad" style="text-align:center">
-      <img src="../img/Ethereum Telegram BOT.jpg" alt="Telegram chat: sending /ether returns 'Buy ETH on Coinhako S$ at 276.99, -1.00% spread to Korbit, which trades at 274.23'" style="display:inline-block;max-width:420px;width:100%;border-radius:4px">
-      <figcaption style="border:0;padding-top:14px">EtherPriceBot(SG-KR) answering a <code style="font-family:var(--font-mono)">/ether</code> request.</figcaption>
+    <figure class="art-figure pad figure-centered">
+      <img src="../img/Ethereum Telegram BOT.jpg" alt="Telegram chat: sending /ether returns 'Buy ETH on Coinhako S$ at 276.99, -1.00% spread to Korbit, which trades at 274.23'" class="figure-telegram" width="600" height="299" decoding="async">
+      <figcaption class="caption-compact">EtherPriceBot(SG-KR) answering a <code class="inline-code">/ether</code> request.</figcaption>
     </figure>
 
     <div class="art-body">
@@ -124,42 +121,42 @@
 
       <h2 id="what-it-does">What it does</h2>
       <ul>
-        <li>Send <strong><code style="font-family:var(--font-mono)">/ether</code></strong> to the bot and it replies with the current ETH price on <strong>Coinhako</strong> (Singapore) in SGD.</li>
+        <li>Send <strong><code class="inline-code">/ether</code></strong> to the bot and it replies with the current ETH price on <strong>Coinhako</strong> (Singapore) in SGD.</li>
         <li>Alongside it, the bot quotes <strong>Korbit</strong> (Korea) and reports the percentage spread between the two.</li>
         <li>A negative spread means Singapore is trading below Korea — the Kimchi premium — and the reply frames it as a quick "buy here, sell there" read.</li>
       </ul>
 
       <div class="callout">
         <div class="ph">Example reply</div>
-        <p style="margin:0;font-family:var(--font-mono);font-size:.95rem;line-height:1.5">Buy ETH on Coinhako S$ at 276.99<br>-1.00% spread to Korbit, which trades at 274.23</p>
+        <p class="bot-example">Buy ETH on Coinhako S$ at 276.99<br>-1.00% spread to Korbit, which trades at 274.23</p>
       </div>
 
       <h2 id="how-it-works">How it works</h2>
       <ul>
         <li>Written for <strong>Python&nbsp;3</strong>, using only standard libraries plus <a href="https://pypi.org/project/requests/" target="_blank" rel="noopener"><em>requests</em></a> for the HTTP calls.</li>
-        <li>On each <code style="font-family:var(--font-mono)">/ether</code>, it pulls the latest quote from both exchange APIs, computes the spread, and formats a single human-readable line.</li>
+        <li>On each <code class="inline-code">/ether</code>, it pulls the latest quote from both exchange APIs, computes the spread, and formats a single human-readable line.</li>
         <li>It talks to Telegram through a bot token from <strong>BotFather</strong>, polling for new messages and replying inline.</li>
         <li>An optional proxy line lets it run from behind a proxy when an exchange endpoint is geo-restricted.</li>
       </ul>
 
       <h2 id="running-it-yourself">Running it yourself</h2>
       <ul>
-        <li><code style="font-family:var(--font-mono)">pip install requests</code> before running the script.</li>
-        <li>Create a bot with <strong>BotFather</strong> (<code style="font-family:var(--font-mono)">/newbot</code>), then drop the token into the script.</li>
-        <li>Run it — and message your bot <code style="font-family:var(--font-mono)">/ether</code>.</li>
+        <li><code class="inline-code">pip install requests</code> before running the script.</li>
+        <li>Create a bot with <strong>BotFather</strong> (<code class="inline-code">/newbot</code>), then drop the token into the script.</li>
+        <li>Run it and message your bot <code class="inline-code">/ether</code>.</li>
       </ul>
 
-      <p style="color:var(--muted);font-size:.95rem">The Kimchi premium has long since closed, so this one's a period piece — but the bot still runs.</p>
+      <p class="article-note">The Kimchi premium has long since closed, so this is a period piece. The bot still runs.</p>
 
       <div class="builtwith" id="code-and-details">
         <div class="ph">Code &amp; details</div>
         <div class="chiprow">
-          <a href="https://github.com/markbala/EtherPriceBotTelegram" target="_blank" rel="noopener">Source on GitHub <svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><use href="../img/svg/sprite.svg#arrow-external"></use></svg></a>
+          <a href="https://github.com/markbala/EtherPriceBotTelegram" target="_blank" rel="noopener">Telegram Ethereum Price Bot source on GitHub <svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><use href="../img/svg/sprite.svg#arrow-external"></use></svg></a>
         </div>
       </div>
 
       <nav class="flow-pager" aria-label="Project navigation">
-        <a class="next-link" href="rpi-midi-controller.html"><svg class="icon arrow" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><use href="../img/svg/sprite.svg#arrow-left"></use></svg><span><span class="k">Previous (newer)</span><br>Raspberry Pi MIDI Footswitch</span></a>
+        <a class="next-link" href="rpi-midi-controller.html"><svg class="icon arrow" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><use href="../img/svg/sprite.svg#arrow-left"></use></svg><span><span class="k">Previous (newer)</span><br>Raspberry Pi MIDI Footswitch Controller</span></a>
         <a class="next-link" href="rss-reader.html"><span><span class="k">Next (older)</span><br>Python RSS Reader</span><svg class="icon arrow" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><use href="../img/svg/sprite.svg#arrow-right"></use></svg></a>
         <a class="flow-secondary" href="index.html">All projects</a>
       </nav>
@@ -170,12 +167,13 @@
 
 <footer class="foot">
   <div class="wrap">
-    <div class="foot-bottom" style="border:0;padding-top:0">
+    <div class="foot-bottom foot-bottom-compact">
       <span>© Mark Balakrishnan 2018</span>
-      <span><a href="../index.html" style="color:inherit;text-decoration:none">mark.balakrishnan.sg</a></span>
+      <span><a href="../index.html" class="foot-home-link">mark.balakrishnan.sg</a></span>
       <a href="https://github.com/markbala" rel="me noopener">GitHub</a>
     </div>
   </div>
+  <div class="wrap foot-privacy">Privacy: this site uses Google Analytics (GA4), which may set cookies and collect usage data. Cloudflare serves the site. Google Fonts supplies fonts. Theme, accent and typeface preferences are stored locally in your browser.</div>
 </footer>
 
 <script src="../js/site.js"></script>

@@ -27,6 +27,7 @@
 <meta name="twitter:title" content="Mark Balakrishnan — weekend build log">
 <meta name="twitter:description" content="Weekend projects in home automation, AI, 3D printing and Python.">
 <meta name="twitter:image" content="https://mark.balakrishnan.sg/img/og-image.png">
+<meta name="twitter:image:alt" content="Mark Balakrishnan — personal log of weekend builds">
 
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -34,13 +35,13 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap" rel="stylesheet">
+<link rel="alternate" type="application/atom+xml" title="Weekend build log" href="/feed.xml">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="css/site.css">
 
 <!-- apply saved theme/accent/type before paint to avoid flash -->
-<script>
-(function(){try{var d=document.documentElement;var t=localStorage.getItem('mb-theme');if(t==='carbon')d.setAttribute('data-theme','carbon');var a=localStorage.getItem('mb-accent'),m={racing:'#0B4228',vermilion:'#B23A1E',cobalt:'#1F3A6B',plum:'#5B2A4E'};var v=a?(a[0]==='#'?a:m[a]):'#0B4228';if(v)d.style.setProperty('--accent-base',v);var ty=localStorage.getItem('mb-type');if(ty&&ty!=='a')d.setAttribute('data-type',ty);}catch(e){}})();
-</script>
+<script src="js/theme-init.js"></script>
 
 <!-- Structured data: Person + WebSite + project list -->
 <script type="application/ld+json">
@@ -53,7 +54,6 @@
       "name": "Mark Balakrishnan",
       "alternateName": "Mark Bala",
       "url": "https://mark.balakrishnan.sg/",
-      "image": "https://mark.balakrishnan.sg/img/og-image.png",
       "jobTitle": "coding for kicks",
       "address": { "@type": "PostalAddress", "addressCountry": "SG", "addressLocality": "Singapore" },
       "sameAs": [
@@ -69,38 +69,19 @@
       "name": "Mark Balakrishnan",
       "description": "Personal site and project portfolio of Mark Balakrishnan, based in Singapore.",
       "inLanguage": "en",
-      "publisher": { "@id": "https://mark.balakrishnan.sg/#mark" }
-    },
-    {
-      "@type": "ItemList",
-      "@id": "https://mark.balakrishnan.sg/#projects",
-      "name": "Build log",
-      "itemListOrder": "https://schema.org/ItemListOrderDescending",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home Assistant + NanoClaw", "url": "https://mark.balakrishnan.sg/projects/home-assistant-nanoclaw.html" },
-        { "@type": "ListItem", "position": 2, "name": "Pico Gate Controller", "url": "https://mark.balakrishnan.sg/projects/pico-gate-controller.html" },
-        { "@type": "ListItem", "position": 3, "name": "Raspberry Pi MIDI Footswitch Controller", "url": "https://mark.balakrishnan.sg/projects/rpi-midi-controller.html" },
-        { "@type": "ListItem", "position": 4, "name": "Telegram Ethereum Price Bot", "url": "https://mark.balakrishnan.sg/projects/telegram-ethereum-bot.html" },
-        { "@type": "ListItem", "position": 5, "name": "Python RSS Reader", "url": "https://mark.balakrishnan.sg/projects/rss-reader.html" },
-        { "@type": "ListItem", "position": 6, "name": "Plot Clock", "url": "https://mark.balakrishnan.sg/projects/plotclock.html" },
-        { "@type": "ListItem", "position": 7, "name": "Assembling a 3D Printer", "url": "https://mark.balakrishnan.sg/projects/assembling-a-3d-printer.html" }
-      ]
+      "publisher": { "@id": "https://mark.balakrishnan.sg/#mark" },
+      "mainEntity": { "@id": "https://mark.balakrishnan.sg/projects/index.html#projects" }
     }
   ]
 }
 </script>
 
 <!-- Google Analytics -->
+<script src="js/analytics.js"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NMM6QZ9JRS"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-NMM6QZ9JRS');
-</script>
 </head>
 <body>
-<a class="flow-skip" href="#main">Skip to content</a>
+<a class="flow-skip" href="#main">Skip to main content</a>
 
 <!-- ============ Top bar ============ -->
 <header class="topbar">
@@ -145,7 +126,7 @@
           </div>
         </div>
         <div class="thumb">
-          <img src="img/thumbs/nanoclaw.png" alt="Home Assistant and NanoClaw logos" loading="lazy">
+          <img src="img/thumbs/nanoclaw.png" alt="Home Assistant and NanoClaw logos" loading="eager" width="900" height="675" decoding="async">
         </div>
       </a>
     </div>
@@ -169,7 +150,7 @@
           </div>
         </div>
         <div class="thumb">
-          <img src="img/thumbs/rss.png" alt="Python RSS reader widget" loading="lazy">
+          <img src="img/thumbs/rss.png" alt="Python RSS reader widget" loading="lazy" width="900" height="675" decoding="async">
         </div>
       </a>
     </div>
@@ -188,7 +169,7 @@
       </div>
 
       <div>
-        <div class="panel" style="margin-bottom:18px">
+        <div class="panel panel-spaced">
           <div class="ph"><span>Toolbox</span><span>Used for</span></div>
           <ul class="toolbox">
             <li><span>Python</span><span class="toolbox-field"><svg class="field-illustration" viewBox="0 0 128 96" width="48" height="36" aria-hidden="true" focusable="false"><use href="img/svg/sprite.svg#illustration-python"></use></svg>code</span></li>
@@ -202,7 +183,7 @@
           <div class="ph"><span>Elsewhere</span><span>Links</span></div>
           <ul class="linklist">
             <li><a href="https://github.com/markbala" target="_blank" rel="me noopener">GitHub <svg class="icon meta" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><use href="img/svg/sprite.svg#arrow-external"></use></svg></a></li>
-            <li><a href="https://www.dymonasiaprivateequity.com/team/mark-balakrishnan/" target="_blank" rel="me noopener">Work <svg class="icon meta" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><use href="img/svg/sprite.svg#arrow-external"></use></svg></a></li>
+            <li><a href="https://www.dymonasiaprivateequity.com/team/mark-balakrishnan/" target="_blank" rel="me noopener">Dymon Asia Private Equity profile <svg class="icon meta" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><use href="img/svg/sprite.svg#arrow-external"></use></svg></a></li>
           </ul>
         </div>
       </div>
@@ -225,7 +206,7 @@
     </div>
     <div class="foot-bottom">
       <span>© Mark Balakrishnan 2026</span>
-      <span>Privacy: this site uses Google Analytics (GA4), which may set cookies and collect usage data, and is served via Cloudflare.</span>
+      <span>Privacy: this site uses Google Analytics (GA4), which may set cookies and collect usage data. Cloudflare serves the site. Google Fonts supplies fonts. Theme, accent and typeface preferences are stored locally in your browser.</span>
     </div>
   </div>
 </footer>

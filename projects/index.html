@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projects | Mark Balakrishnan</title>
-<meta name="description" content="Browse seven weekend projects in home automation, AI, 3D printing, and Python.">
+<meta name="description" content="Browse seven weekend projects in home automation, AI agents, 3D printing, and Python, with notes on how each was built.">
 <meta name="author" content="Mark Balakrishnan">
 <meta name="keywords" content="Mark Balakrishnan, Mark Bala, Singapore, home automation, AI projects, NanoClaw, Home Assistant, 3D printing, Python, weekend projects, Raspberry Pi, Arduino">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mark Balakrishnan">
 <meta property="og:title" content="Projects | Mark Balakrishnan">
-<meta property="og:description" content="Browse seven weekend projects in home automation, AI, 3D printing, and Python.">
+<meta property="og:description" content="Browse seven weekend projects in home automation, AI agents, 3D printing, and Python, with notes on how each was built.">
 <meta property="og:url" content="https://mark.balakrishnan.sg/projects/index.html">
 <meta property="og:image" content="https://mark.balakrishnan.sg/img/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -24,8 +24,9 @@
 <meta property="og:locale" content="en_SG">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Projects | Mark Balakrishnan">
-<meta name="twitter:description" content="Browse seven weekend projects in home automation, AI, 3D printing, and Python.">
+<meta name="twitter:description" content="Browse seven weekend projects in home automation, AI agents, 3D printing, and Python, with notes on how each was built.">
 <meta name="twitter:image" content="https://mark.balakrishnan.sg/img/og-image.png">
+<meta name="twitter:image:alt" content="Mark Balakrishnan, personal log of weekend builds">
 
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
@@ -33,13 +34,13 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap" rel="stylesheet">
+<link rel="alternate" type="application/atom+xml" title="Weekend build log" href="/feed.xml">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="../css/site.css">
 
 <!-- apply saved theme/accent/type before paint to avoid flash -->
-<script>
-(function(){try{var d=document.documentElement;var t=localStorage.getItem('mb-theme');if(t==='carbon')d.setAttribute('data-theme','carbon');var a=localStorage.getItem('mb-accent'),m={racing:'#0B4228',vermilion:'#B23A1E',cobalt:'#1F3A6B',plum:'#5B2A4E'};var v=a?(a[0]==='#'?a:m[a]):'#0B4228';if(v)d.style.setProperty('--accent-base',v);var ty=localStorage.getItem('mb-type');if(ty&&ty!=='a')d.setAttribute('data-type',ty);}catch(e){}})();
-</script>
+<script src="../js/theme-init.js"></script>
 
 <!-- Structured data: projects collection -->
 <script type="application/ld+json">
@@ -66,7 +67,7 @@
         {
           "@type": "ListItem",
           "position": 1,
-          "name": "Home Assistant and NanoClaw",
+          "name": "Home Assistant \u002b NanoClaw",
           "url": "https://mark.balakrishnan.sg/projects/home-assistant-nanoclaw.html"
         },
         {
@@ -112,16 +113,11 @@
 </script>
 
 <!-- Google Analytics -->
+<script src="../js/analytics.js"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NMM6QZ9JRS"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-NMM6QZ9JRS');
-</script>
 </head>
 <body>
-<a class="flow-skip" href="#main">Skip to content</a>
+<a class="flow-skip" href="#main">Skip to main content</a>
 
 <!-- ============ Top bar ============ -->
 <header class="topbar">
@@ -167,7 +163,7 @@
             </div>
           </div>
           <div class="thumb">
-            <img src="../img/thumbs/nanoclaw.png" alt="Home Assistant and NanoClaw logos" loading="lazy">
+            <img src="../img/thumbs/nanoclaw.png" alt="Home Assistant and NanoClaw logos" loading="eager" width="900" height="675" decoding="async">
           </div>
         </a>
         <a class="entry" data-field="automation" href="pico-gate-controller.html">
@@ -184,14 +180,14 @@
             </div>
           </div>
           <div class="thumb">
-            <img src="../img/thumbs/gate.jpg" alt="Raspberry Pi Pico W wired through a relay to a gate remote" loading="lazy">
+            <img src="../img/thumbs/gate.jpg" alt="Raspberry Pi Pico W wired through a relay to a gate remote" loading="lazy" width="800" height="600" decoding="async">
           </div>
         </a>
         <a class="entry" data-field="raspberry-pi" href="rpi-midi-controller.html">
           <span class="idx">03</span>
           <div class="body">
             <p class="yr">Jun 2020; Raspberry Pi</p>
-            <h2>Raspberry Pi MIDI Footswitch</h2>
+            <h2>Raspberry Pi MIDI Footswitch Controller</h2> <!-- slop-ok: heading-case -->
             <p class="desc">Four off-the-shelf footswitches on a Pi Zero's GPIO, sending MIDI Control Change messages to an Atomic Amplifire 6, with short/long-press handling and LED feedback. Written in Python.</p>
             <div class="tags">
               <span class="tag">Raspberry Pi</span>
@@ -201,7 +197,7 @@
             </div>
           </div>
           <div class="thumb">
-            <img src="../img/thumbs/midi.png" alt="Raspberry Pi MIDI footswitch controller inside its enclosure" loading="lazy">
+            <img src="../img/thumbs/midi.jpg" alt="Raspberry Pi MIDI footswitch controller inside its enclosure" loading="lazy" width="900" height="675" decoding="async">
           </div>
         </a>
         <a class="entry" data-field="python" href="telegram-ethereum-bot.html">
@@ -217,7 +213,7 @@
             </div>
           </div>
           <div class="thumb">
-            <img src="../img/thumbs/ethereum.png" alt="Ethereum Telegram bot example chat" loading="lazy">
+            <img src="../img/thumbs/ethereum.png" alt="Ethereum Telegram bot example chat" loading="lazy" width="900" height="675" decoding="async">
           </div>
         </a>
         <a class="entry" data-field="python" href="rss-reader.html">
@@ -233,7 +229,7 @@
             </div>
           </div>
           <div class="thumb">
-            <img src="../img/thumbs/rss.png" alt="Python RSS reader widget" loading="lazy">
+            <img src="../img/thumbs/rss.png" alt="Python RSS reader widget" loading="lazy" width="900" height="675" decoding="async">
           </div>
         </a>
         <a class="entry" data-field="printing" href="plotclock.html">
@@ -249,7 +245,7 @@
             </div>
           </div>
           <div class="thumb">
-            <img src="../img/thumbs/plotclock.png" alt="Assembled 3D-printed plot clock" loading="lazy">
+            <img src="../img/thumbs/plotclock.jpg" alt="Assembled 3D-printed plot clock" loading="lazy" width="900" height="675" decoding="async">
           </div>
         </a>
         <a class="entry" data-field="printing" href="assembling-a-3d-printer.html">
@@ -265,7 +261,7 @@
             </div>
           </div>
           <div class="thumb">
-            <img src="../img/thumbs/printer.png" alt="FLSUN Kossel Delta 3D printer, before and after assembly" loading="lazy">
+            <img src="../img/thumbs/printer.jpg" alt="FLSUN Kossel Delta 3D printer, before and after assembly" loading="lazy" width="900" height="675" decoding="async">
           </div>
         </a>
       </div>
@@ -286,7 +282,7 @@
     </div>
     <div class="foot-bottom">
       <span>© Mark Balakrishnan 2026</span>
-      <span>Privacy: this site uses Google Analytics (GA4), which may set cookies and collect usage data, and is served via Cloudflare.</span>
+      <span>Privacy: this site uses Google Analytics (GA4), which may set cookies and collect usage data. Cloudflare serves the site. Google Fonts supplies fonts. Theme, accent and typeface preferences are stored locally in your browser.</span>
     </div>
   </div>
 </footer>
