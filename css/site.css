@@ -10,8 +10,6 @@
   --line-2: #8B806C;
   --accent-base: #0B4228;
   --accent: #0B4228;
-  /* Keep custom accents readable even at the lightest possible input. */
-  --accent: color-mix(in srgb, var(--accent-base) 38%, black);
   --accent-ink: #FFFFFF;
 
   --font-display: 'Space Grotesk', system-ui, sans-serif;
@@ -39,6 +37,7 @@
   --space-8: 4rem;
   --space-section: clamp(3rem, 8vw, 6rem);
   --radius-sm: 4px;
+  --r: var(--radius-sm);
   --radius-card: 12px;
   --radius-pill: 100px;
   --shadow-card: 0 2px 0 rgba(36, 35, 29, .08);
@@ -59,11 +58,20 @@
   --line: #3F4138;
   --line-2: #858578;
   --accent: #C5DFC9;
-  --accent: color-mix(in srgb, var(--accent-base) 35%, white);
   --accent-ink: #191A17;
   --shadow-card: 0 2px 0 rgba(0, 0, 0, .25);
   --shadow-raised: 0 var(--space-2) var(--space-5) rgba(0, 0, 0, .35);
   color-scheme: dark;
+}
+
+/* Only mix custom accents when the browser supports the color function. */
+@supports (color: color-mix(in srgb, black, white)) {
+  :root {
+    --accent: color-mix(in srgb, var(--accent-base) 38%, black);
+  }
+  [data-theme="carbon"] {
+    --accent: color-mix(in srgb, var(--accent-base) 35%, white);
+  }
 }
 
 /* ---- Typeface pairings (tweakable on the homepage) ---- */
