@@ -218,6 +218,13 @@ class TestStructuredData(unittest.TestCase):
             sorted(expected_canonical(f) for f in PAGES if f.name != "index.html"),
         )
 
+    def test_archive_graph(self):
+        collection = {n["@type"]: n for n in self.graph(PAGES[ROOT / "projects/index.html"])}
+        self.assertEqual(set(collection), {"CollectionPage", "ItemList"})
+        listed = [item["url"] for item in collection["ItemList"]["itemListElement"]]
+        self.assertEqual(sorted(listed),
+                         sorted(expected_canonical(f) for f in PAGES if f.name != "index.html"))
+
     def test_article_graphs(self):
         for f, p in PAGES.items():
             if f.name == "index.html":
@@ -286,7 +293,7 @@ class TestRobotsAndLlms(unittest.TestCase):
                     self.assertTrue(target.is_file(), url)
         # every project page is listed
         for f in PAGES:
-            if f.name != "index.html":
+            if f != ROOT / "index.html":
                 self.assertIn(expected_canonical(f), text)
 
 

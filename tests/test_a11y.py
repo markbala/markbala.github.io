@@ -238,7 +238,6 @@ class TestAccessibility(unittest.TestCase):
     def test_skip_link(self):
         self.skip_link({p.path for p in PAGES} - MISSING_SKIP_PAGES)
 
-    @unittest.expectedFailure  # Page edit 3
     def test_known_missing_skip_link(self):
         self.skip_link(MISSING_SKIP_PAGES)
 

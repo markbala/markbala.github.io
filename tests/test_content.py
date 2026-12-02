@@ -11,7 +11,8 @@ from test_site import ROOT, SITE, PAGES, expected_canonical, resolve
 
 
 HOME = ROOT / "index.html"
-PROJECTS = {f: p for f, p in PAGES.items() if f != HOME}
+COLLECTION = ROOT / "projects/index.html"
+PROJECTS = {f: p for f, p in PAGES.items() if f not in (HOME, COLLECTION)}
 MONTHS = (
     "January February March April May June July August September October "
     "November December"
@@ -117,9 +118,9 @@ class TestContent(unittest.TestCase):
                 )
                 self.assertEqual(meta["og:url"], canonical)
                 self.assertEqual(meta["og:title"], page.title)
-                self.assertEqual(meta["og:type"], "website" if path == HOME else "article")
+                self.assertEqual(meta["og:type"], "website" if path not in PROJECTS else "article")
                 self.assertEqual(meta["og:locale"], "en_SG")
-                if path == HOME:
+                if path not in PROJECTS:
                     self.assertTrue(meta["og:image:alt"].strip())
                 self.assertTrue(meta["og:site_name"].strip())
                 self.assertEqual(meta["twitter:card"], "summary_large_image")
@@ -129,7 +130,7 @@ class TestContent(unittest.TestCase):
                 self.assertTrue(resolve(path, meta["og:image"])[0].is_file())
                 for dimension in ("width", "height"):
                     self.assertGreater(int(meta[f"og:image:{dimension}"]), 0)
-                if path != HOME:
+                if path in PROJECTS:
                     self.assertEqual(meta["og:description"], meta["description"])
                     self.assertEqual(meta["twitter:description"], meta["description"])
 
@@ -205,7 +206,12 @@ class TestContent(unittest.TestCase):
                 self.assertEqual(len(crumbs), 1)
                 self.assertTrue(crumbs[0][1].endswith(f"· {number:02d}"))
                 self.assertEqual(resolve(path, crumbs[0][0]["href"]), (HOME, "projects"))
-                next_links = [(a, t) for a, t in links if "next-link" in a.get("class", "").split()]
+                previous = [(a, t) for a, t in links if "previous-link" in a.get("class", "").split()]
+                self.assertEqual(len(previous), 1 if number > 1 else 0)
+                if previous:
+                    self.assertEqual(urljoin(url, previous[0][0]["href"]), urls[number - 2])
+                next_links = [(a, t) for a, t in links if "next-link" in a.get("class", "").split()
+                              and "previous-link" not in a.get("class", "").split()]
                 self.assertEqual(len(next_links), 1)
                 attrs, label = next_links[0]
                 target = urljoin(url, attrs["href"])
