@@ -47,42 +47,4 @@
   applyAccent(p.accent);
   applyType(p.type);
 
-  /* ---- Scroll reveal (rect-based; robust everywhere) ---- */
-  function initReveal() {
-    var els = [].slice.call(document.querySelectorAll('.reveal'));
-    if (!els.length) return;
-
-    function reveal(el) {
-      if (el.classList.contains('in')) return;
-      var d = el.getAttribute('data-delay');
-      if (d) el.style.transitionDelay = d + 'ms';
-      el.classList.add('in');
-    }
-    function check() {
-      var vh = window.innerHeight || document.documentElement.clientHeight;
-      var pending = false;
-      els.forEach(function (el) {
-        if (el.classList.contains('in')) return;
-        var top = el.getBoundingClientRect().top;
-        if (top < vh * 0.92) reveal(el);
-        else pending = true;
-      });
-      if (!pending) window.removeEventListener('scroll', onScroll);
-    }
-    var ticking = false;
-    function onScroll() {
-      if (ticking) return;
-      ticking = true;
-      window.requestAnimationFrame(function () { check(); ticking = false; });
-    }
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
-    check();
-    // ultimate safety net: never leave content hidden
-    setTimeout(function () { els.forEach(reveal); }, 2500);
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function () { initReveal(); });
-  } else { initReveal(); }
 })();
