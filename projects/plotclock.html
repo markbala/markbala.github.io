@@ -14,24 +14,26 @@
 <meta property="og:title" content="Plot Clock — Mark Balakrishnan">
 <meta property="og:description" content="3D-printing and assembling Joo's Plot Clock — a servo-driven mechanical arm that writes the time on a board and erases it once a minute.">
 <meta property="og:url" content="https://mark.balakrishnan.sg/projects/plotclock.html">
-<meta property="og:image" content="https://mark.balakrishnan.sg/img/og-image.png">
+<meta property="og:image" content="https://mark.balakrishnan.sg/img/og/plotclock.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Assembled 3D-printed Plot Clock">
 <meta property="og:locale" content="en_SG">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Plot Clock">
 <meta name="twitter:description" content="3D-printing and assembling Joo's Plot Clock — a servo-driven mechanical arm that writes the time on a board and erases it once a minute.">
-<meta name="twitter:image" content="https://mark.balakrishnan.sg/img/og-image.png">
+<meta name="twitter:image" content="https://mark.balakrishnan.sg/img/og/plotclock.jpg">
+<meta name="twitter:image:alt" content="Assembled 3D-printed Plot Clock">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap" rel="stylesheet">
+<link rel="alternate" type="application/atom+xml" title="Weekend build log" href="/feed.xml">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="../css/site.css">
-<script>
-(function(){try{var d=document.documentElement;var t=localStorage.getItem('mb-theme');if(t==='carbon')d.setAttribute('data-theme','carbon');var a=localStorage.getItem('mb-accent'),m={racing:'#0B4228',vermilion:'#B23A1E',cobalt:'#1F3A6B',plum:'#5B2A4E'};var v=a?(a[0]==='#'?a:m[a]):'#0B4228';if(v)d.style.setProperty('--accent-base',v);}catch(e){}})();
-</script>
+<script src="../js/theme-init.js"></script>
 
 <script type="application/ld+json">
 {
@@ -41,7 +43,7 @@
       "@type": "TechArticle",
       "headline": "Plot Clock",
       "description": "3D-printing and assembling Joo's Plot Clock — a servo-driven mechanical arm that writes the time on a board and erases it once a minute.",
-      "image": "https://mark.balakrishnan.sg/img/og-image.png",
+      "image": "https://mark.balakrishnan.sg/img/og/plotclock.jpg",
       "datePublished": "2017-04",
       "author": { "@type": "Person", "@id": "https://mark.balakrishnan.sg/#mark", "name": "Mark Balakrishnan", "url": "https://mark.balakrishnan.sg/" },
       "publisher": { "@type": "Person", "@id": "https://mark.balakrishnan.sg/#mark", "name": "Mark Balakrishnan" },
@@ -53,7 +55,7 @@
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Build log", "item": "https://mark.balakrishnan.sg/" },
+        { "@type": "ListItem", "position": 1, "name": "Build log", "item": "https://mark.balakrishnan.sg/projects/index.html" },
         { "@type": "ListItem", "position": 2, "name": "Plot Clock", "item": "https://mark.balakrishnan.sg/projects/plotclock.html" }
       ]
     }
@@ -62,16 +64,11 @@
 </script>
 
 <!-- Google Analytics -->
+<script src="../js/analytics.js"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NMM6QZ9JRS"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-NMM6QZ9JRS');
-</script>
 </head>
 <body>
-<a class="flow-skip" href="#main">Skip to content</a>
+<a class="flow-skip" href="#main">Skip to main content</a>
 
 <header class="topbar">
   <div class="wrap">
@@ -113,11 +110,11 @@
       <a href="#second-attempt">Second attempt</a>
     </nav>
 
-    <figure class="art-figure pad" style="text-align:center">
-      <video controls preload="metadata" poster="../img/Plot Clock Assembled.JPG" style="width:100%;max-width:640px;border-radius:4px">
-        <source src="https://github.com/markbala/markbala.github.io/raw/master/videos/MB%20Plot%20Clock%20Video.mp4" type="video/mp4">
+    <figure class="art-figure pad figure-centered">
+      <video controls preload="none" width="640" height="352" poster="../img/Plot Clock Assembled.JPG" class="plot-video">
+        <source src="../videos/MB%20Plot%20Clock%20Video.mp4" type="video/mp4">
       </video>
-      <figcaption style="border:0;padding-top:14px">The assembled plot clock writing out the time.</figcaption>
+      <figcaption class="caption-compact">The assembled plot clock writing out the time. The servo-driven arms guide a pen across the board to form the digits of the current time. In ordinary operation, the mechanism lifts the pen and uses its cap to erase the board for the next minute.</figcaption>
     </figure>
 
     <div class="art-body">
@@ -162,12 +159,13 @@
 
 <footer class="foot">
   <div class="wrap">
-    <div class="foot-bottom" style="border:0;padding-top:0">
+    <div class="foot-bottom foot-bottom-compact">
       <span>© Mark Balakrishnan 2017</span>
-      <span><a href="../index.html" style="color:inherit;text-decoration:none">mark.balakrishnan.sg</a></span>
+      <span><a href="../index.html" class="foot-home-link">mark.balakrishnan.sg</a></span>
       <a href="https://github.com/markbala" rel="me noopener">GitHub</a>
     </div>
   </div>
+  <div class="wrap foot-privacy">Privacy: this site uses Google Analytics (GA4), which may set cookies and collect usage data. Cloudflare serves the site. Google Fonts supplies fonts. Theme, accent and typeface preferences are stored locally in your browser.</div>
 </footer>
 
 <script src="../js/site.js"></script>

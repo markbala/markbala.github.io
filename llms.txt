@@ -6,6 +6,8 @@ Note: llms.txt is an optional, nonstandard, community-proposed convention. Crawl
 
 ## Build log
 
+- [Projects index](https://mark.balakrishnan.sg/projects/index.html): The full collection, newest first.
+
 - [Home Assistant + NanoClaw](https://mark.balakrishnan.sg/projects/home-assistant-nanoclaw.html): A self-hosted Claude agent on WhatsApp that controls Home Assistant via ha-mcp.
 - [Pico Gate Controller](https://mark.balakrishnan.sg/projects/pico-gate-controller.html): A Raspberry Pi Pico W wired across an old gate remote, with a relay and a tiny MicroPython web server, so the front gate becomes one more button in Home Assistant.
 - [Raspberry Pi MIDI Footswitch Controller](https://mark.balakrishnan.sg/projects/rpi-midi-controller.html): A Raspberry Pi Zero MIDI footswitch controller in Python with GPIO footswitches, USB-MIDI output, short/long-press handling and LED feedback.
@@ -16,6 +18,7 @@ Note: llms.txt is an optional, nonstandard, community-proposed convention. Crawl
 
 ## Elsewhere
 
-- [Home page](https://mark.balakrishnan.sg/): Overview of all projects and an About section.
+- [Home page](https://mark.balakrishnan.sg/): Latest project, archive pick, and About section.
 - [Sitemap](https://mark.balakrishnan.sg/sitemap.xml): XML sitemap of the indexable pages.
 - [GitHub profile](https://github.com/markbala): Source code for the projects.
+- [Atom feed](https://mark.balakrishnan.sg/feed.xml): Project summaries and update dates for feed readers.

@@ -93,7 +93,7 @@
 
 * { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(64px + var(--space-4)); }
 
 body {
   margin: 0;
@@ -777,7 +777,6 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.
   color: var(--accent);
   font-size: var(--type-reading);
 }
-main[id], main [id] { scroll-margin-top: calc(64px + var(--space-4)); }
 .flow-pager {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -822,3 +821,24 @@ main[id], main [id] { scroll-margin-top: calc(64px + var(--space-4)); }
   .nav a::after { display: none; }
   .nav a:hover, .nav a:focus-visible { text-decoration: underline; }
 }
+
+/* Page details and media sizing. */
+.panel-spaced { margin-bottom: 18px; }
+.art-body .no-margin { margin: 0; }
+.foot-bottom-compact { border: 0; padding-top: 0; }
+.foot-home-link { color: inherit; text-decoration: none; }
+.foot-privacy { margin-top: var(--space-4); font-family: var(--font-mono); font-size: var(--type-xs); color: var(--muted); }
+.art-body .code-example { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 16px 18px; overflow: auto; font-family: var(--font-mono); font-size: .8rem; line-height: 1.5; margin: 18px 0; }
+.art-body .article-license { margin-top: 28px; }
+.art-figure img { height: auto; }
+.figure-centered { text-align: center; }
+.plot-video { width: 100%; max-width: 640px; height: auto; aspect-ratio: 640 / 352; border-radius: var(--radius-sm); }
+.art-figure .caption-compact { border: 0; padding-top: 14px; }
+.figure-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); }
+.art-figure .figure-pair-image { aspect-ratio: 4 / 3; height: auto; object-fit: cover; }
+.art-figure .figure-rss { display: inline-block; max-width: 520px; }
+.art-figure .figure-telegram { display: inline-block; max-width: 420px; border-radius: var(--radius-sm); }
+.inline-code, .code-small, .bot-example { font-family: var(--font-mono); }
+.code-small { font-size: .9em; }
+.art-body .bot-example { margin: 0; font-size: .95rem; line-height: 1.5; }
+.art-body .article-note { color: var(--muted); font-size: .95rem; }
