@@ -277,14 +277,11 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.
 .status .dot::after {
   content: ""; position: absolute; inset: -4px; border-radius: 50%;
   border: 1px solid var(--accent);
-  animation: ping 2.4s ease-out infinite;
+  opacity: .5;
 }
 .status .arrow { color: var(--muted); transition: transform .25s; }
 .status:hover .arrow { transform: translateX(3px); color: var(--accent); }
-@keyframes ping {
-  0%   { transform: scale(.6); opacity: .9; }
-  80%, 100% { transform: scale(2.1); opacity: 0; }
-}
+
 @media (prefers-reduced-motion: reduce) {
   .status .dot::after { animation: none; }
 }
@@ -835,4 +832,18 @@ main[id], main [id] { scroll-margin-top: calc(64px + var(--space-4)); }
 .flow-filters .entry:hover h2 { color: var(--accent); }
 @media (max-width: 560px) {
   .flow-pager { grid-template-columns: 1fr; }
+}
+
+/* Motion is optional; the document is visible immediately. */
+.icon { display: inline-block; vertical-align: middle; flex: none; }
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .status:hover, .status:hover .arrow, .entry:hover .thumb img,
+  .entry:hover .thumb.contain img, .foot .social a:hover, .next-link:hover {
+    transform: none;
+  }
+  .linklist a:hover { padding-left: 18px; }
+  .crumb:hover { gap: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
