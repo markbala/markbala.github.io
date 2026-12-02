@@ -38,9 +38,7 @@
 <link rel="stylesheet" href="css/site.css">
 
 <!-- apply saved theme/accent/type before paint to avoid flash -->
-<script>
-(function(){try{var d=document.documentElement;var t=localStorage.getItem('mb-theme');if(t==='carbon')d.setAttribute('data-theme','carbon');var a=localStorage.getItem('mb-accent'),m={racing:'#0B4228',vermilion:'#B23A1E',cobalt:'#1F3A6B',plum:'#5B2A4E'};var v=a?(a[0]==='#'?a:m[a]):'#0B4228';if(v)d.style.setProperty('--accent-base',v);var ty=localStorage.getItem('mb-type');if(ty&&ty!=='a')d.setAttribute('data-type',ty);}catch(e){}})();
-</script>
+<script src="js/theme-init.js"></script>
 
 <!-- Structured data: Person + WebSite + project list -->
 <script type="application/ld+json">
@@ -92,12 +90,7 @@
 
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NMM6QZ9JRS"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-NMM6QZ9JRS');
-</script>
+<script src="js/analytics.js"></script>
 </head>
 <body>
 
