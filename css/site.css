@@ -869,3 +869,14 @@ main[id], main [id] { scroll-margin-top: calc(64px + var(--space-4)); }
 .bot-example { margin:0;font-family:var(--font-mono);font-size:.95rem;line-height:1.5; }
 .article-note { color:var(--muted);font-size:.95rem; }
 .foot-privacy { margin-top: var(--space-4); font-family: var(--font-mono); font-size: var(--type-xs); color: var(--muted); }
+
+/* Optional entrance animation for comparison. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero > .wrap, header.art-head {
+    animation: site-reveal 420ms cubic-bezier(.2,.75,.25,1) both;
+  }
+}
+@keyframes site-reveal {
+  from { opacity: .75; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
