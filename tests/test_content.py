@@ -133,7 +133,6 @@ class TestContent(unittest.TestCase):
                     self.assertEqual(meta["og:description"], meta["description"])
                     self.assertEqual(meta["twitter:description"], meta["description"])
 
-    @unittest.expectedFailure  # Page edit 1: add article Open Graph image alt text.
     def test_open_graph_image_alt(self):
         for path, page in PROJECTS.items():
             self.assertTrue(page.meta.get("og:image:alt", "").strip(), path.name)
