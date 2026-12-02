@@ -202,6 +202,12 @@ class TestContent(unittest.TestCase):
         for number, (_, label) in enumerate(entries, 1):
             self.assertTrue(label.startswith(f"{number:02d} "))
 
+    def test_archive_metadata_matches_home(self):
+        def metadata(path):
+            return re.findall(r'<p class="yr">(.*?)</p>', path.read_text(encoding="utf-8"))
+        self.assertEqual(len(metadata(HOME)), 7)
+        self.assertEqual(metadata(COLLECTION), metadata(HOME))
+
     def test_next_in_log_targets_and_numbers(self):
         urls = [url for url, _ in log_entries()]
         titles = [title for level, title in PAGES[HOME].headings if level == 3]
