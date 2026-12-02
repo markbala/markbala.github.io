@@ -209,7 +209,9 @@ class TestContent(unittest.TestCase):
 
     def test_next_in_log_targets_and_numbers(self):
         urls = [url for url, _ in log_entries()]
-        titles = [article(PROJECTS[resolve(HOME, url)[0]])["headline"] for url in urls]
+        titles = [title for level, title in PAGES[COLLECTION].headings if level == 2]
+        self.assertEqual(len(titles), len(urls))
+        self.assertEqual(titles, [article(PROJECTS[resolve(HOME, url)[0]])["headline"] for url in urls])
         for index, url in enumerate(urls):
             path = resolve(HOME, url)[0]
             with self.subTest(page=path.name):
