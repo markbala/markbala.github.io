@@ -1,4 +1,6 @@
-# Security headers for all paths.
+# Security headers for hosts that read this file.
+# GitHub Pages does not read this file. Apply these headers at the edge.
+# Enforce the full CSP only after the page edits and browser checks pass.
 # HSTS (Strict-Transport-Security) is deliberately NOT set here: ownership and
 # TLS readiness of all subdomains of balakrishnan.sg is unproven, and a
 # includeSubDomains/preload policy is hard to reverse. Revisit once confirmed
@@ -9,7 +11,7 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Content-Security-Policy: frame-ancestors 'none'; base-uri 'self'; object-src 'none'
-  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; media-src 'self'; frame-src 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; media-src 'self'; frame-src 'none'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'
 
 # HTML: revalidate quickly. Scoped to HTML paths (not /*) so it does not get
 # merged with the asset rules below.
