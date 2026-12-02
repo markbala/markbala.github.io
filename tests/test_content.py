@@ -194,6 +194,14 @@ class TestContent(unittest.TestCase):
         months = [article(PROJECTS[paths[url]])["datePublished"] for url in urls]
         self.assertEqual(months, sorted(months, reverse=True))
 
+    def test_archive_entries_match_home(self):
+        entries = [(urljoin(expected_canonical(COLLECTION), a["href"]), label)
+                   for a, label in Content(COLLECTION).links
+                   if "entry" in a.get("class", "").split()]
+        self.assertEqual([url for url, _ in entries], [url for url, _ in log_entries()])
+        for number, (_, label) in enumerate(entries, 1):
+            self.assertTrue(label.startswith(f"{number:02d} "))
+
     def test_next_in_log_targets_and_numbers(self):
         urls = [url for url, _ in log_entries()]
         titles = [title for level, title in PAGES[HOME].headings if level == 3]
@@ -224,7 +232,6 @@ class TestContent(unittest.TestCase):
                     self.assertEqual(resolve(path, attrs["href"]), (HOME, "projects"))
                     self.assertTrue(label.startswith("Back to the top"))
 
-    @unittest.expectedFailure  # Page edit 2: consistent British -ise spelling.
     def test_british_spelling(self):
         # A narrow list avoids flagging code, names and valid British variants.
         american = re.compile(

@@ -31,11 +31,13 @@ class Page(HTMLParser):
         self.meta, self.links, self.hrefs, self.srcs = {}, [], [], []
         self.headings, self.ids, self.jsonld = [], set(), []
         self.mains = 0
+        self.elements = []
         self._cur = None
         self._buf = []
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        self.elements.append((tag, a))
         if "id" in a:
             self.ids.add(a["id"])
         if tag == "main":
@@ -150,6 +152,45 @@ class TestPages(unittest.TestCase):
                 self.assertNotIn(c, seen)
                 seen.add(c)
 
+    def test_page_pass_assets_and_csp_markup(self):
+        for f, p in ALL_HTML.items():
+            with self.subTest(page=f.relative_to(ROOT)):
+                for tag, attrs in p.elements:
+                    self.assertNotIn("style", attrs)
+                    self.assertFalse(any(key.startswith("on") for key in attrs), attrs)
+                    if tag == "script":
+                        self.assertTrue(attrs.get("src") or attrs.get("type") == "application/ld+json", attrs)
+                    if tag == "img":
+                        for dimension in ("width", "height"):
+                            self.assertGreater(int(attrs[dimension]), 0)
+                        self.assertEqual(attrs.get("decoding"), "async")
+                if f not in PAGES:
+                    continue
+                self.assertIn({"rel": "alternate", "type": "application/atom+xml",
+                               "title": "Weekend build log", "href": "/feed.xml"}, p.links)
+                self.assertIn({"rel": "manifest", "href": "/site.webmanifest"}, p.links)
+                self.assertEqual(p.meta["twitter:image:alt"], p.meta["og:image:alt"])
+                scripts = [a for tag, a in p.elements if tag == "script" and a.get("src")]
+                prefix = "" if f == ROOT / "index.html" else "../"
+                self.assertEqual(scripts[0], {"src": prefix + "js/theme-init.js"})
+                self.assertEqual(scripts[1], {"src": prefix + "js/analytics.js"})
+                self.assertIn("async", scripts[2])
+                self.assertTrue(scripts[2]["src"].startswith("https://www.googletagmanager.com/gtag/js?"))
+                self.assertEqual(scripts[3], {"src": prefix + "js/site.js"})
+                self.assertEqual(len(scripts), 4)
+                body = f.read_text(encoding="utf-8")
+                for term in ("Google Analytics", "Cloudflare", "Google Fonts", "stored locally"):
+                    self.assertIn(term, body)
+
+    def test_plotclock_local_video(self):
+        p = PAGES[ROOT / "projects/plotclock.html"]
+        video, = [a for tag, a in p.elements if tag == "video"]
+        self.assertIn("controls", video)
+        self.assertEqual((video["width"], video["height"]), ("640", "352"))
+        self.assertEqual(video["poster"], "../img/Plot Clock Assembled.JPG")
+        source, = [a for tag, a in p.elements if tag == "source"]
+        self.assertEqual(source["src"], "../videos/MB%20Plot%20Clock%20Video.mp4")
+
     def test_legacy_stub_collection(self):
         self.assertEqual({f.name for f in STUBS}, {
             "RPi-Midi-Controller.html", "RSS-reader.html",
@@ -235,7 +276,15 @@ class TestStructuredData(unittest.TestCase):
                 url = expected_canonical(f)
                 self.assertEqual(art["mainEntityOfPage"]["@id"], url)
                 self.assertRegex(art["datePublished"], DATE_RE)
-                self.assertEqual(art["author"]["@id"], SITE + "/#mark")
+                authors = art["author"]
+                if isinstance(authors, dict):
+                    authors = [authors]
+                self.assertIsInstance(authors, list)
+                coauthored = f.name in {"plotclock.html", "assembling-a-3d-printer.html"}
+                self.assertEqual(len(authors), 2 if coauthored else 1)
+                self.assertEqual(authors[0]["@id"], SITE + "/#mark")
+                if coauthored:
+                    self.assertEqual(authors[1], {"@type": "Person", "name": "Alex Lim"})
                 self.assertEqual(art["isPartOf"]["@id"], SITE + "/#website")
                 items = crumbs["itemListElement"]
                 self.assertEqual([i["position"] for i in items], list(range(1, len(items) + 1)))

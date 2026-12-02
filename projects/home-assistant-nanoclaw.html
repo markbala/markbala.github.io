@@ -60,8 +60,8 @@
 </script>
 
 <!-- Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-NMM6QZ9JRS"></script>
 <script src="../js/analytics.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NMM6QZ9JRS"></script>
 <meta property="og:image:alt" content="Home Assistant and NanoClaw logos">
 <meta name="twitter:image:alt" content="Home Assistant and NanoClaw logos">
 <link rel="alternate" type="application/atom+xml" title="Weekend build log" href="/feed.xml">
@@ -115,7 +115,7 @@
     </nav>
 
     <figure class="art-figure">
-      <img src="../img/whatsapp-demo-redacted.png" alt="WhatsApp chat with the @home agent watching the driveway camera for a second car to arrive">
+      <img src="../img/whatsapp-demo-redacted.png" alt="WhatsApp chat with the @home agent watching the driveway camera for a second car to arrive" width="1124" height="1368" decoding="async">
       <figcaption>The agent watching the driveway cam over WhatsApp — waiting for the second car before closing the gate.</figcaption>
     </figure>
 
@@ -124,7 +124,7 @@
 
       <h2 id="the-stack">The stack</h2>
       <ul>
-        <li><a href="https://github.com/qwibitai/nanoclaw" target="_blank" rel="noopener"><strong>NanoClaw</strong></a> — runs persistent, containerized Claude agents addressable from chat apps (WhatsApp, Telegram, Slack, Discord). Each agent has its own memory, workspace, and scheduled-task system. Built on Anthropic's Claude Agent SDK.</li>
+        <li><a href="https://github.com/qwibitai/nanoclaw" target="_blank" rel="noopener"><strong>NanoClaw</strong></a> — runs persistent, containerised Claude agents addressable from chat apps (WhatsApp, Telegram, Slack, Discord). Each agent has its own memory, workspace, and scheduled-task system. Built on Anthropic's Claude Agent SDK.</li> <!-- slop-ok: dash -->
         <li><a href="https://github.com/homeassistant-ai/ha-mcp" target="_blank" rel="noopener"><strong>ha-mcp</strong></a> — the unofficial Home Assistant MCP server. Exposes tools across services, automations, scripts, dashboards, camera snapshots, history and system health.</li>
         <li><a href="https://www.home-assistant.io" target="_blank" rel="noopener"><strong>Home Assistant</strong></a> — open-source, self-hosted home automation, running on the local network and integrating thousands of devices: cameras, sensors, lights, locks, climate, media.</li>
       </ul>
@@ -145,13 +145,13 @@
 
       <div class="callout">
         <div class="ph">Why it works</div>
-        <p style="margin:0">Because of Claude's reasoning, loose messages like "close gate", "what's on the driveway cam", or "flash the living room lights like a police siren for 5 seconds" all get executed reliably.</p>
+        <p class="no-margin">Because of Claude's reasoning, loose messages like "close gate", "what's on the driveway cam", or "flash the living room lights like a police siren for 5 seconds" all get executed reliably.</p>
       </div>
 
       <h2 id="scheduled-actions">Scheduled actions</h2>
       <ul>
         <li><strong>Inside Home Assistant</strong> — automations and time-triggered scripts that persist and run even when the agent is asleep.</li>
-        <li><strong>Outside, via NanoClaw</strong> — cron-like tasks that wake the agent. "Every morning at 7am, summarize the overnight logs and flag anything weird" runs daily; the agent reads the logs and pings me only if something's off.</li>
+        <li><strong>Outside, via NanoClaw</strong> — cron-like tasks that wake the agent. "Every morning at 7am, summarise the overnight logs and flag anything weird" runs daily; the agent reads the logs and pings me only if something's off.</li> <!-- slop-ok: dash -->
       </ul>
 
       <h2 id="what-makes-this-different">What makes this different</h2>
@@ -172,7 +172,7 @@
       </div>
 
       <nav class="flow-pager" aria-label="Project navigation">
-        
+
         <a class="next-link" href="pico-gate-controller.html">
         <div>
           <div class="k">Next in the log · 02</div>
@@ -189,11 +189,12 @@
 
 <footer class="foot">
   <div class="wrap">
-    <div class="foot-bottom" style="border:0;padding-top:0">
+    <div class="foot-bottom foot-bottom-compact">
       <span>© Mark Balakrishnan 2026</span>
-      <span><a href="../index.html" style="color:inherit;text-decoration:none">mark.balakrishnan.sg</a></span>
+      <span><a href="../index.html" class="foot-home-link">mark.balakrishnan.sg</a></span>
     </div>
   </div>
+  <div class="wrap foot-privacy">Privacy: this site uses Google Analytics (GA4), which may set cookies and collect usage data. Cloudflare serves the site. Google Fonts supplies fonts. Theme, accent and typeface preferences are stored locally in your browser.</div>
 </footer>
 
 <script src="../js/site.js"></script>

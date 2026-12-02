@@ -153,11 +153,9 @@ class TestAccessibility(unittest.TestCase):
     def test_content_headings(self):
         self.check_pages(self.headings, {p.path for p in PAGES} - REDIRECTS)
 
-    @unittest.expectedFailure  # Page edit 1
     def test_redirect_landmarks(self):
         self.check_pages(self.landmarks, REDIRECTS)
 
-    @unittest.expectedFailure  # Page edit 1
     def test_redirect_headings(self):
         self.check_pages(self.headings, REDIRECTS)
 
@@ -192,7 +190,6 @@ class TestAccessibility(unittest.TestCase):
     def test_specific_link_names(self):
         self.specific_link_names({p.path for p in PAGES} - GENERIC_LINK_PAGES)
 
-    @unittest.expectedFailure  # Page edit 2
     def test_known_generic_link_names(self):
         self.specific_link_names(GENERIC_LINK_PAGES)
 

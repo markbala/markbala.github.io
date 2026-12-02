@@ -1,4 +1,3 @@
-import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -23,8 +22,7 @@ class TestPublic(unittest.TestCase):
                          "favicon-32.png", "favicon-180.png", "apple-touch-icon.png"):
                 self.assertIn(Path(name), actual)
             for name in ("404.html", "feed.xml", "site.webmanifest"):
-                if (ROOT / name).exists():
-                    self.assertIn(Path(name), actual)
+                self.assertIn(Path(name), actual)
             for folder in ("projects", "css", "js", "img", "videos"):
                 self.assertTrue(any(p.parts[0] == folder for p in actual))
             for p in actual:
@@ -35,3 +33,21 @@ class TestPublic(unittest.TestCase):
                 self.assertIn(path.relative_to(ROOT), actual)
             for path in (ROOT / "projects").glob("*.html"):
                 self.assertIn(path.relative_to(ROOT), actual)
+
+
+    def test_private_inputs_never_copied(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "source"
+            root.mkdir()
+            output = Path(tmp) / "public"
+            forbidden = ("tests/test_site.py", "tools/check-links.py", "jobs/BRIEF.md",
+                         "docs/decisions.md", "README.md", "_config.yml",
+                         "img/private.py", "unexpected.html", ".hidden.js")
+            for name in ("index.html", "_headers", "img/photo.png", *forbidden):
+                path = root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(name)
+            build(root, output)
+            self.assertEqual({p.relative_to(output).as_posix()
+                              for p in output.rglob("*") if p.is_file()},
+                             {"index.html", "_headers", "img/photo.png"})

@@ -41,7 +41,10 @@
       "description": "Build log: assembling a FLSUN Kossel Delta 3D printer kit, with notes on hardware, calibration, slicing with Slic3r & Repetier Host, and lessons learned.",
       "image": "https://mark.balakrishnan.sg/img/og/assembling-a-3d-printer.jpg",
       "datePublished": "2017-03-14",
-      "author": { "@type": "Person", "@id": "https://mark.balakrishnan.sg/#mark", "name": "Mark Balakrishnan", "url": "https://mark.balakrishnan.sg/" },
+      "author": [
+        { "@type": "Person", "@id": "https://mark.balakrishnan.sg/#mark", "name": "Mark Balakrishnan", "url": "https://mark.balakrishnan.sg/" },
+        { "@type": "Person", "name": "Alex Lim" }
+      ],
       "publisher": { "@type": "Person", "@id": "https://mark.balakrishnan.sg/#mark", "name": "Mark Balakrishnan" },
       "mainEntityOfPage": { "@type": "WebPage", "@id": "https://mark.balakrishnan.sg/projects/assembling-a-3d-printer.html" },
       "isPartOf": { "@id": "https://mark.balakrishnan.sg/#website" },
@@ -60,8 +63,8 @@
 </script>
 
 <!-- Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-NMM6QZ9JRS"></script>
 <script src="../js/analytics.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NMM6QZ9JRS"></script>
 <meta property="og:image:alt" content="FLSUN Kossel Delta printer before and after assembly">
 <meta name="twitter:image:alt" content="FLSUN Kossel Delta printer before and after assembly">
 <link rel="alternate" type="application/atom+xml" title="Weekend build log" href="/feed.xml">
@@ -111,7 +114,7 @@
     </nav>
 
     <figure class="art-figure">
-      <img src="../img/opt/3d-before-after-1200.jpg" alt="FLSUN Kossel Delta 3D printer, before and after assembly">
+      <img src="../img/opt/3d-before-after-1200.jpg" alt="FLSUN Kossel Delta 3D printer, before and after assembly" width="1200" height="591" decoding="async">
       <figcaption>Kit parts laid out (left) and the assembled delta printer (right).</figcaption>
     </figure>
 
@@ -145,7 +148,7 @@
 
       <div class="callout">
         <div class="ph">Ideas for development</div>
-        <p style="margin:0">Modified and upgraded parts — fans, dampers, tensioners, auto-level — are available online. Some improve print quality; others claim to make the printer run quieter.</p>
+        <p class="no-margin">Modified and upgraded parts — fans, dampers, tensioners, auto-level — are available online. Some improve print quality; others claim to make the printer run quieter.</p> <!-- slop-ok: dash -->
       </div>
 
       <nav class="flow-pager" aria-label="Project navigation">
@@ -166,11 +169,12 @@
 
 <footer class="foot">
   <div class="wrap">
-    <div class="foot-bottom" style="border:0;padding-top:0">
+    <div class="foot-bottom foot-bottom-compact">
       <span>© Mark Balakrishnan 2017</span>
-      <span><a href="../index.html" style="color:inherit;text-decoration:none">mark.balakrishnan.sg</a></span>
+      <span><a href="../index.html" class="foot-home-link">mark.balakrishnan.sg</a></span>
     </div>
   </div>
+  <div class="wrap foot-privacy">Privacy: this site uses Google Analytics (GA4), which may set cookies and collect usage data. Cloudflare serves the site. Google Fonts supplies fonts. Theme, accent and typeface preferences are stored locally in your browser.</div>
 </footer>
 
 <script src="../js/site.js"></script>
