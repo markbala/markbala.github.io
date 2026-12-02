@@ -71,6 +71,7 @@
 </script>
 </head>
 <body>
+<a class="flow-skip" href="#main">Skip to content</a>
 
 <header class="topbar">
   <div class="wrap">
@@ -78,17 +79,17 @@
       <span class="monogram">MB</span><b>Mark Balakrishnan</b>
     </a>
     <nav class="nav" aria-label="Primary">
-      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html">Home</a>
+      <a href="index.html">Projects</a>
       <a href="../index.html#about">About</a>
-      <a href="https://github.com/markbala" rel="me noopener" target="_blank">GitHub</a>
     </nav>
   </div>
 </header>
 
-<main id="main">
+<main id="main" tabindex="-1">
 <article class="article">
   <div class="wrap">
-    <a class="crumb" href="../index.html#projects">← The build log · 03</a>
+    <a class="crumb" href="index.html">All projects (3 of 7)</a>
 
     <header class="art-head">
       <div class="tags">
@@ -106,6 +107,13 @@
       </div>
     </header>
 
+    <nav class="flow-contents" aria-label="On this page">
+      <span class="mono">On this page</span>
+      <a href="#parts">Parts</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#code-and-details">Code &amp; details</a>
+    </nav>
+
     <figure class="art-figure" style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)">
       <img src="../img/opt/midi1-1000.jpg" alt="Raspberry Pi MIDI controller — wiring" style="height:100%;object-fit:cover">
       <img src="../img/opt/midi2-1000.jpg" alt="Raspberry Pi MIDI controller — assembled in enclosure" style="height:100%;object-fit:cover">
@@ -114,7 +122,7 @@
     <div class="art-body">
       <p class="lead">Four footswitches wired to a Pi Zero's GPIO, each sending a predefined MIDI Control Change message to whatever device is plugged in — with LED feedback and short/long-press handling so every switch does double duty.</p>
 
-      <h2>Parts</h2>
+      <h2 id="parts">Parts</h2>
       <ul>
         <li>Raspberry Pi Zero</li>
         <li>4 × footswitches, wires and resistors</li>
@@ -124,7 +132,7 @@
         <li>A casing</li>
       </ul>
 
-      <h2>How it works</h2>
+      <h2 id="how-it-works">How it works</h2>
       <ul>
         <li>Four footswitches sit on the Pi's GPIO, each with its own LED indicator.</li>
         <li>Pressing a switch sends a predefined MIDI Control Change (CC) message — set in the code — to the connected device.</li>
@@ -134,20 +142,18 @@
         <li>The Pi automatically searches for and connects to available MIDI devices, then listens continuously and sends the matching messages.</li>
       </ul>
 
-      <div class="builtwith">
+      <div class="builtwith" id="code-and-details">
         <div class="ph">Code &amp; details</div>
         <div class="chiprow">
           <a href="https://github.com/markbala/Raspberry-Pi-MIDI-Controller" target="_blank" rel="noopener">Source on GitHub ↗</a>
         </div>
       </div>
 
-      <a class="next-link" href="telegram-ethereum-bot.html">
-        <div>
-          <div class="k">Next in the log · 04</div>
-          <h3>Telegram Ethereum Price Bot</h3>
-        </div>
-        <span class="arrow" aria-hidden="true">→</span>
-      </a>
+      <nav class="flow-pager" aria-label="Project navigation">
+        <a class="next-link" href="pico-gate-controller.html"><span><span class="k">Previous (newer)</span><br>Pico Gate Controller</span></a>
+        <a class="next-link" href="telegram-ethereum-bot.html"><span><span class="k">Next (older)</span><br>Telegram Ethereum Price Bot</span></a>
+        <a class="flow-secondary" href="index.html">All projects</a>
+      </nav>
     </div>
   </div>
 </article>
@@ -158,6 +164,7 @@
     <div class="foot-bottom" style="border:0;padding-top:0">
       <span>© Mark Balakrishnan 2020</span>
       <span><a href="../index.html" style="color:inherit;text-decoration:none">mark.balakrishnan.sg</a></span>
+      <a href="https://github.com/markbala" rel="me noopener">GitHub</a>
     </div>
   </div>
 </footer>

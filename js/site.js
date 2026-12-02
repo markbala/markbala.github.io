@@ -82,22 +82,7 @@
     setTimeout(function () { els.forEach(reveal); }, 2500);
   }
 
-  /* ---- Smooth anchor scroll ---- */
-  function initAnchors() {
-    document.querySelectorAll('a[href^="#"]').forEach(function (a) {
-      a.addEventListener('click', function (e) {
-        var id = a.getAttribute('href');
-        if (id.length < 2) return;
-        var t = document.querySelector(id);
-        if (!t) return;
-        e.preventDefault();
-        var y = t.getBoundingClientRect().top + window.pageYOffset - 64;
-        window.scrollTo({ top: y, behavior: 'smooth' });
-      });
-    });
-  }
-
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function () { initReveal(); initAnchors(); });
-  } else { initReveal(); initAnchors(); }
+    document.addEventListener('DOMContentLoaded', function () { initReveal(); });
+  } else { initReveal(); }
 })();
