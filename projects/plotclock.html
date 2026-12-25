@@ -14,14 +14,14 @@
 <meta property="og:title" content="Plot Clock — Mark Balakrishnan">
 <meta property="og:description" content="3D-printing and assembling Joo's Plot Clock — a servo-driven mechanical arm that writes the time on a board and erases it once a minute.">
 <meta property="og:url" content="https://mark.balakrishnan.sg/projects/plotclock.html">
-<meta property="og:image" content="https://mark.balakrishnan.sg/img/og-image.png">
+<meta property="og:image" content="https://mark.balakrishnan.sg/img/og/plotclock.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_SG">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Plot Clock">
 <meta name="twitter:description" content="3D-printing and assembling Joo's Plot Clock — a servo-driven mechanical arm that writes the time on a board and erases it once a minute.">
-<meta name="twitter:image" content="https://mark.balakrishnan.sg/img/og-image.png">
+<meta name="twitter:image" content="https://mark.balakrishnan.sg/img/og/plotclock.jpg">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -29,9 +29,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/site.css">
-<script>
-(function(){try{var d=document.documentElement;var t=localStorage.getItem('mb-theme');if(t==='carbon')d.setAttribute('data-theme','carbon');var a=localStorage.getItem('mb-accent'),m={racing:'#0B4228',vermilion:'#B23A1E',cobalt:'#1F3A6B',plum:'#5B2A4E'};var v=a?(a[0]==='#'?a:m[a]):'#0B4228';if(v)d.style.setProperty('--accent-base',v);}catch(e){}})();
-</script>
+<script src="../js/theme-init.js"></script>
 
 <script type="application/ld+json">
 {
@@ -41,11 +39,15 @@
       "@type": "TechArticle",
       "headline": "Plot Clock",
       "description": "3D-printing and assembling Joo's Plot Clock — a servo-driven mechanical arm that writes the time on a board and erases it once a minute.",
-      "image": "https://mark.balakrishnan.sg/img/og-image.png",
-      "datePublished": "2017-04-01",
-      "author": { "@type": "Person", "name": "Mark Balakrishnan", "url": "https://mark.balakrishnan.sg/" },
-      "publisher": { "@type": "Person", "name": "Mark Balakrishnan" },
+      "image": "https://mark.balakrishnan.sg/img/og/plotclock.jpg",
+      "datePublished": "2017-04",
+      "author": [
+        { "@type": "Person", "@id": "https://mark.balakrishnan.sg/#mark", "name": "Mark Balakrishnan", "url": "https://mark.balakrishnan.sg/" },
+        { "@type": "Person", "name": "Alex Lim" }
+      ],
+      "publisher": { "@type": "Person", "@id": "https://mark.balakrishnan.sg/#mark", "name": "Mark Balakrishnan" },
       "mainEntityOfPage": { "@type": "WebPage", "@id": "https://mark.balakrishnan.sg/projects/plotclock.html" },
+      "isPartOf": { "@id": "https://mark.balakrishnan.sg/#website" },
       "articleSection": "3D printing",
       "inLanguage": "en"
     },
@@ -61,22 +63,22 @@
 </script>
 
 <!-- Google Analytics -->
+<script src="../js/analytics.js"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NMM6QZ9JRS"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-NMM6QZ9JRS');
-</script>
+<meta property="og:image:alt" content="Assembled 3D-printed Plot Clock">
+<meta name="twitter:image:alt" content="Assembled 3D-printed Plot Clock">
+<link rel="alternate" type="application/atom+xml" title="Weekend build log" href="/feed.xml">
+<link rel="manifest" href="/site.webmanifest">
 </head>
 <body>
+<a class="flow-skip" href="#main">Skip to main content</a>
 
 <header class="topbar">
   <div class="wrap">
     <a class="brand" href="../index.html" aria-label="Mark Balakrishnan — home">
       <span class="monogram">MB</span><b>Mark Balakrishnan</b>
     </a>
-    <nav class="nav">
+    <nav class="nav" aria-label="Primary">
       <a href="../index.html#projects">Projects</a>
       <a href="../index.html#about">About</a>
       <a href="https://github.com/markbala" rel="me noopener" target="_blank">GitHub</a>
@@ -84,6 +86,7 @@
   </div>
 </header>
 
+<main id="main" tabindex="-1">
 <article class="article">
   <div class="wrap">
     <a class="crumb" href="../index.html#projects">← The build log · 06</a>
@@ -103,17 +106,24 @@
       </div>
     </header>
 
-    <figure class="art-figure pad" style="text-align:center">
-      <video controls preload="metadata" poster="../img/Plot Clock Assembled.JPG" style="width:100%;max-width:640px;border-radius:4px">
-        <source src="https://github.com/markbala/markbala.github.io/raw/master/videos/MB%20Plot%20Clock%20Video.mp4" type="video/mp4">
+    <nav class="flow-contents" aria-label="On this page">
+      <span class="mono">On this page</span>
+      <a href="#how-it-works">How it works</a>
+      <a href="#first-attempt">First attempt</a>
+      <a href="#second-attempt">Second attempt</a>
+    </nav>
+
+    <figure class="art-figure pad figure-centered">
+      <video controls preload="none" width="640" height="352" poster="../img/Plot Clock Assembled.JPG" class="plot-video">
+        <source src="../videos/MB%20Plot%20Clock%20Video.mp4" type="video/mp4">
       </video>
-      <figcaption style="border:0;padding-top:14px">The assembled plot clock writing out the time.</figcaption>
+      <figcaption class="caption-compact">The assembled plot clock writing out the time.</figcaption>
     </figure>
 
     <div class="art-body">
       <p class="lead">We 3D-printed and assembled a "plot clock" — a mechanical arm that writes and erases the time at fixed intervals, using a remixed version of <a href="https://www.thingiverse.com/thing:779172" target="_blank" rel="noopener">Joo's Plot Clock</a> from Thingiverse.</p>
 
-      <h2>How it works</h2>
+      <h2 id="how-it-works">How it works</h2>
       <ul>
         <li>Every plastic part is 3D-printed.</li>
         <li>Three servos drive movement along the x, y and z axes.</li>
@@ -123,7 +133,7 @@
         <li>The code can be calibrated for writing speed, lift and positioning.</li>
       </ul>
 
-      <h2>First attempt</h2>
+      <h2 id="first-attempt">First attempt</h2>
       <ul>
         <li>Before we owned a printer, we sent the original Joo STL files to a shop to print, then assembled and calibrated it over two evenings.</li>
         <li>Snags:
@@ -135,29 +145,35 @@
         </li>
       </ul>
 
-      <h2>Second attempt</h2>
+      <h2 id="second-attempt">Second attempt</h2>
       <ul>
         <li>We reprinted every part on our own FLSUN Kossel Delta and got it running reliably this time.</li>
       </ul>
 
-      <a class="next-link" href="assembling-a-3d-printer.html">
+      <nav class="flow-pager" aria-label="Project navigation">
+        <a class="next-link previous-link" href="rss-reader.html"><span><span class="k">Previous (newer)</span><br>Python RSS Reader</span></a>
+        <a class="next-link" href="assembling-a-3d-printer.html">
         <div>
           <div class="k">Next in the log · 07</div>
           <h3>Assembling a 3D Printer</h3>
         </div>
-        <span class="arrow" aria-hidden="true">→</span>
+        <svg class="icon arrow" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><use href="../img/svg/sprite.svg#arrow-right"></use></svg>
       </a>
+        <a class="flow-secondary" href="index.html">All projects</a>
+      </nav>
     </div>
   </div>
 </article>
+</main>
 
 <footer class="foot">
   <div class="wrap">
-    <div class="foot-bottom" style="border:0;padding-top:0">
+    <div class="foot-bottom foot-bottom-compact">
       <span>© Mark Balakrishnan 2017</span>
-      <span><a href="../index.html" style="color:inherit;text-decoration:none">mark.balakrishnan.sg</a></span>
+      <span><a href="../index.html" class="foot-home-link">mark.balakrishnan.sg</a></span>
     </div>
   </div>
+  <div class="wrap foot-privacy">Privacy: this site uses Google Analytics (GA4), which may set cookies and collect usage data. Cloudflare serves the site. Google Fonts supplies fonts. Theme, accent and typeface preferences are stored locally in your browser.</div>
 </footer>
 
 <script src="../js/site.js"></script>

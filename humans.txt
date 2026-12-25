@@ -7,7 +7,7 @@
 
 # SITE
 
-    Last update: 2026/06/11
+    Last update: 2026/12/01
     Standards: HTML5, CSS3
     Components: Vanilla JavaScript (no frameworks)
     Software: Static site, served behind Cloudflare

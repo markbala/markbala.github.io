@@ -1,2 +1,5 @@
 # Local dev / editor helpers
 .claude/
+
+# Cloudflare Pages build output
+/public/
